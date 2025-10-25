@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Marketing plateforme</title>
+<style>
+#loader h1{ margin-bottom: 20px;}
+#loader { text-align: center; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: white; display: flex; align-items: center; flex-direction: column; justify-content: center; z-index: 9999; }
+#loader img { height: 150px; }
+.fade-out { animation: fadeOut 5s forwards; }
+html { scroll-behavior: smooth; }
+body { font-family: "Segoe UI", sans-serif; text-align: center; background: #00529c; margin: 0; padding: 0; color: white; }
+header { background: white; padding: 10px; border-bottom: 3px solid #00529c; }
+
+/* Profil marketing */
+.profil-container { position: fixed; top: 10px; right: 10px; text-align: center; z-index: 1000; }
+.photo-link { position: relative; display: inline-block; text-decoration: none; }
+.photo-marketing { width: 60px; height: 60px; border-radius: 50%; border: 3px solid white; object-fit: cover; box-shadow: 0 0 8px rgba(0, 0, 0, 0.3); transition: transform 0.3s ease; }
+.photo-marketing:hover { transform: scale(1.3); }
+.hover-text { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); background-color: #00529c; font-weight: bolder; color: white; font-size: 12px; padding: 2px 6px; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; white-space: nowrap; }
+.photo-link:hover .hover-text { opacity: 1; }
+.titre-poste { font-size: 11px; color:white; font-weight: bold; margin-top: 10px; }
+
+img.logo { height: 60px; }
+select#nameSelect1, select#nameSelect { color: #00529c; font-weight: bold; }
+select, button { padding: 10px; margin-top: 10px; font-size: 16px; border: 2px solid #00529c; border-radius: 6px; }
+
+.photo-grid { margin-top: 10px; display: none; justify-content: center; gap: 10px; }
+.photo { width: 180px; height: 220px; border: 4px solid transparent; border-radius: 10px; cursor: pointer; }
+.selected { border-color: #9c0000; }
+.submit { background-color: white; color: #00529c; font-weight: bold; border: none; margin-top: 20px; cursor: pointer; }
+.submit:hover { background-color: #76b7fd; }
+.custom-select { width: 260px; padding: 10px; font-size: 16px; color: #00529c; font-weight: bold; margin-top: 10px; border-radius: 5px; border: 1px solid #ccc; }
+
+.image-gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+.image-gallery img { max-width: 500px; border: 2px solid transparent; cursor: pointer; border-radius: 10px; transition: transform 0.2s, border-color 0.2s; }
+.image-gallery img{ border: 4px solid white; }
+.image-gallery img:hover { transform: scale(1.05); border-color: #007BFF; }
+.image-gallery img.selected { border-color: #28a745; }
+
+.custom-button { padding: 10px 20px; font-size: 16px; font-weight: bolder; border: 2px solid #00529c; border-radius: 6px; background-color: white; color:#00529c; border-radius: 8px; cursor: pointer; }
+.custom-button:hover { background-color: #76b7fd; }
+.custom-button:disabled { background-color: #aaa; cursor: not-allowed; }
+
+.download-button { border: 2px solid #00529c; border-radius: 6px; background-color: white; color:#00529c; padding: 12px 24px; text-decoration: none; font-size: 16px; font-weight: bolder; transition: background-color 0.3s ease; }
+.download-button:hover { background-color: #76b7fd; }
+
+#countdown-container { background-color: #2975b8; color: white; padding: 40px 20px; text-align: center; border-color: #001527; border-width: 2px; border-radius: 20px; max-width: 600px; margin: 60px auto; box-shadow: 0 0 20px rgba(0, 82, 156, 0.4); font-family: "Segoe UI", sans-serif; }
+#countdown-container .title { font-size: 28px; font-weight: bold; margin-bottom: 25px; }
+#countdown { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; }
+.time-box { background-color: white; color: #00529c; border-radius: 10px; padding: 10px 15px; min-width: 70px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+.number { font-size: 30px; font-weight: bold; }
+.label { font-size: 14px; margin-top: 5px; }
+.subtitle { font-size: 16px; margin-top: 20px; font-style: italic; font-weight: bolder; }
+
+footer { color: white; text-align: start; padding: 15px 0; font-size: 0.95em; font-weight: bolder; margin-top: 80px; border-top: 1px solid #ddd; margin-bottom: 0px; }
+#tsparticles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+card-face { border: 4px solid white; border-radius: 10px; cursor: pointer; transition: border 0.2s ease; }
+.card-face.selected { border-color: red; }
+.card-face:hover { border-color: white; }
+
+.tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+.tab-button { background-color: #f0f4ff; border: 1px solid #007bff; color: #007bff; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 500; transition: all 0.3s ease; }
+.tab-button.active { background-color: #007bff; color: white; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* --- Bouton Fiche Contact --- */
+.contact-button-container {
+  position: fixed;
+  top: 13px;
+  left: 20px; /* à côté de la photo */
+  text-align: center;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif; 
+}
+
+.contact-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  background-color: #00529c;
+  border-radius: 50%;
+  text-decoration: none;
+  cursor: pointer;
+  border: 3px solid white; /* ✅ Bord blanc ajouté */
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.contact-button:hover {
+  transform: scale(1.1);
+  background-color: #2e70a9;
+}
+
+.contact-label {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+}
+
+@media screen and (max-width: 600px) {
+  .contact-button-container { top: 80px; right: 10px; }
+  .contact-button { width: 50px; height: 50px; }
+  .contact-label { font-size: 10px; }
+}
+</style>
+</head>
+<body>
+<div id="loader">
+  <img src="./logo.png" alt="Logo" class="logo" />
+  <br>
+  <img src="./automatisation-du-marketing.gif" alt="Chargement...">
+  <p style="color: #00529c; font-weight: bolder; font-size: 60px;">Marketing service</p>
+  <br>
+</div>
+
+<header>
+  <img src="./logo.png" alt="Logo" class="logo" />
+
+  <!-- Profil marketing -->
+  <div class="profil-container">
+    <a href="#contact" class="photo-link">
+      <img src="./photos/Fedoua_Gauche.jpg" alt="Chargée marketing" class="photo-marketing">
+      <div class="hover-text">Contactez-moi</div>
+    </a>
+    <div class="titre-poste">Chargée Marketing</div>
+  </div>
+
+  <!-- Bouton Fiche Contact -->
+  <div class="contact-button-container">
+    <a href="ok.html" class="contact-button">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24" height="24">
+        <path d="M12 13.065L2.4 6h19.2L12 13.065zM12 15.5l-10-7V18h20V8.5l-10 7z"/>
+      </svg>
+    </a>
+    <div class="contact-label">Fiche Contact</div>
+  </div>
+</header>
+
+
+ <!-- 📸 SECTION SUIVI DU NAPEC -->
+<!-- ========== COLLER DANS <body> ========== -->
+<style>
+/* ===== Layout général ===== */
+.client-module { max-width:1200px; margin:24px auto; padding:18px; font-family: "Segoe UI", Roboto, Arial; color:#033; background:#f6f8fb; border-radius:8px; }
+.header { text-align:center; color:#00529c; margin-bottom:12px; }
+.controls-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+.left-controls { display:flex; gap:8px; align-items:center; }
+.btn { background:#00529c; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; }
+.btn.secondary { background:#00529c; }
+.small { padding:6px 10px; font-size:0.9rem; }
+.info { color:#00529c; font-size:0.95rem; }
+
+/* ===== Warning (persistent) ===== */
+.warning-box {
+  display:none;
+  position:relative;
+  max-width:1300px;
+  margin:10px auto 14px;
+  padding:10px 12px;
+  border-radius:8px;
+  background:#fff3cd;
+  border:1px solid #ffeeba;
+  color:#856404;
+  font-weight:600;
+  text-align:center;
+}
+
+/* ===== Galerie (grid) ===== */
+.gallery { display:none; margin:12px auto; max-width:1100px; position:relative; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:12px; }
+.item { background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,0.06); position:relative; display:flex; flex-direction:column; min-height:120px; }
+.item img { width:100%; height:120px; object-fit:cover; display:block; }
+.checkbox-like { position:absolute; top:8px; right:8px; background:rgba(255,255,255,0.95); padding:4px 6px; border-radius:6px; font-size:0.85rem; z-index:3; display:flex; gap:6px; align-items:center; }
+.item.selected { outline:3px solid #007bff; transform:translateY(-2px); }
+
+</style>
+
+<div class="client-module" id="clientModule">
+  <div class="header"><h2>📸 Galeries</h2></div>
+
+  <div class="controls-row">
+    <div class="left-controls">
+      <button class="btn" id="btnPhotos">Dîner</button>
+      <button class="btn" id="btnSalon">Salon</button>
+      <button class="btn secondary small" id="downloadSelected" style="display:none">Télécharger la sélection (ZIP)</button>
+    </div>
+    <div class="info">Sélectionne les photos (coche) puis clique sur <strong>Télécharger la sélection (ZIP)</strong>.</div>
+  </div>
+
+  <div class="warning-box" id="warningBox" aria-live="polite">⚠️ Diffusion réservée aux photos du dîner sans clients ⚠️ </div>
+
+  <div class="gallery" id="photos" aria-live="polite" aria-atomic="true">
+    <div class="grid" id="gridPhotos"></div>
+  </div> </div>
+<!-- Séparateur visuel -->
+<div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
+<script>
+/* ====== Images (local by default, fallback to picsum) ====== */
+const dinnerPhotosLocal = Array.from({length:10}, (_,i)=>`images/photo${i+1}.jpg`);
+const salonPhotosLocal  = Array.from({length:20}, (_,i)=>`images/salon${i+1}.jpg`);
+const dinnerPicsum = Array.from({length:10}, (_,i)=>`https://picsum.photos/600/400?random=${100+i}`);
+const salonPicsum  = Array.from({length:12}, (_,i)=>`https://picsum.photos/600/400?random=${200+i}`);
+
+/* ====== DOM refs ====== */
+const gridPhotos = document.getElementById('gridPhotos');
+const photosContainer = document.getElementById('photos');
+const btnPhotos = document.getElementById('btnPhotos');
+const btnSalon = document.getElementById('btnSalon');
+const downloadSelected = document.getElementById('downloadSelected');
+const warningBox = document.getElementById('warningBox');
+
+let warningLocked = false;
+
+/* ====== Helpers ====== */
+function createImg(src, alt){
+  const img = document.createElement('img');
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.alt = alt || '';
+  img.src = src;
+  img.crossOrigin = 'Anonymous';
+  img.onerror = function(){
+    img.src = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#eef3fb"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6b7da8" font-size="18">Image non trouvée</text></svg>`);
+  };
+  return img;
+}
+
+/* ====== Gallery rendering ====== */
+function renderGallery(list, isDinner=false){
+  gridPhotos.innerHTML = '';
+  photosContainer.style.display = 'block';
+  downloadSelected.style.display = 'inline-block';
+
+  if(isDinner){
+    warningBox.textContent = '⚠️ Diffusion réservée aux photos du dîner sans clients ⚠️';
+    warningBox.style.display = 'block';
+    warningLocked = true;
+  } else {
+    warningBox.style.display = 'none';
+    warningLocked = false;
+  }
+
+  list.forEach((src, idx)=>{
+    const wrapper = document.createElement('div');
+    wrapper.className = 'item';
+    wrapper.dataset.index = idx;
+
+    const img = createImg(src, 'photo-'+(idx+1));
+    wrapper.appendChild(img);
+
+    // selection by blue border only
+    wrapper.addEventListener('click', ()=>{
+      wrapper.classList.toggle('selected');
+    });
+
+    gridPhotos.appendChild(wrapper);
+  });
+}
+
+// clic sur photos ou salon
+btnPhotos.addEventListener('click', ()=> renderGallery((dinnerPhotosLocal.length ? dinnerPhotosLocal : dinnerPicsum), true));
+btnSalon.addEventListener('click', ()=> renderGallery((salonPhotosLocal.length ? salonPhotosLocal : salonPicsum), false));
+
+// cacher warning si pas verrouillé
+document.addEventListener('click', (e)=>{
+  const insideItem = !!e.target.closest('.item');
+  if(!insideItem && !warningLocked){
+    warningBox.style.display = 'none';
+  }
+});
+
+/* ====== Download selected as ZIP optimisé ====== */
+async function loadScriptOnce(src){ 
+  return new Promise((res, rej)=>{
+    if(document.querySelector(`script[src="${src}"]`)) return res();
+    const s=document.createElement('script'); s.src=src;
+    s.onload=res; s.onerror=()=>rej(new Error('load fail'));
+    document.head.appendChild(s);
+  }); 
+}
+
+async function downloadSelectedAsZip(){
+  const selected = Array.from(gridPhotos.querySelectorAll('.item.selected'));
+  if(selected.length === 0){ alert('Aucune photo sélectionnée.'); return; }
+
+  await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.0/jszip.min.js');
+  const zip = new JSZip();
+  const folder = zip.folder('photos_selection');
+
+  const tasks = selected.map((w, i)=>{
+    return new Promise(async resolve=>{
+      const img = w.querySelector('img');
+      const url = img.src;
+      try {
+        const resp = await fetch(url);
+        if(resp.ok){
+          const blob = await resp.blob();
+          const ext = blob.type.split('/')[1] || 'jpg';
+          folder.file(`photo_${i+1}.${ext}`, blob);
+          resolve();
+        } else {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img,0,0);
+          canvas.toBlob(blob=>{
+            folder.file(`photo_${i+1}.png`, blob);
+            resolve();
+          }, 'image/png');
+        }
+      } catch(e){
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img,0,0);
+        canvas.toBlob(blob=>{
+          folder.file(`photo_${i+1}.png`, blob);
+          resolve();
+        }, 'image/png');
+      }
+    });
+  });
+
+  await Promise.all(tasks);
+
+  const blob = await zip.generateAsync({type:'blob'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `photos_selection_${Date.now()}.zip`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(a.href);
+}
+
+downloadSelected.addEventListener('click', downloadSelectedAsZip);
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Section Avis sur Stand 3D NAPEC -->
+
+
+<div id="stand-napec-section" style="text-align: center; margin-top: 60px;">
+  <h2 style="color: white; font-size: 28px; font-weight: bold;">✨Les moments forts de notre participation au NAPEC 2025✨</h2>
+  <p style="font-size: 18px; font-style: italic;">Un grand merci à notre équipe, à nos partenaires et à tous ceux qui sont passés sur notre stand!!!</p>
+
+  <!-- Vidéo 3D (remplacez src par le bon lien si besoin) -->
+  <video controls preload="auto" style="width: 70%; height: auto; border-radius: 12px; margin-top: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.4);">
+    <source src="./n.mp4" type="video/mp4">
+    Votre navigateur ne prend pas en charge la lecture vidéo.
+  </video>
+  
+</div>
+
+<!-- Séparateur visuel -->
+<div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
+
+
+  <!-- Félicteer les conceerné  -->
+
+
+<section id="napec" class="py-20" style=" text-align: center;">
+  <div class="container mx-auto">
+    <h2 class="text-3xl font-bold text-blue-800 mb-6">📍 Suivi de l’Événement NAPEC</h2>
+    <p class="text-gray-700 mb-12 max-w-3xl mx-auto">
+  
+    </p>
+
+    <!-- 🖼️ Galerie des backlights -->
+    <div class="galery">
+      <img src="./images/1.webp" alt="Backlight 1">
+      <img src="./images/3.webp" alt="Backlight 2">
+      <img src="./images/4.webp" alt="Backlight 3">
+     <img src="./images/6.webp" alt="Backlight 3">
+    </div>
+  </div>
+</section>
+
+ 
+
+<!-- 🎨 STYLE -->
+<style>
+.galery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  padding: 0 20px;
+}
+
+.galery img {
+  width:100%;
+  height: auto; /* même hauteur visuelle */
+  object-fit: contain; /* affiche l’image entière sans recadrage */
+  background-color: #ffffff; /* fond blanc derrière les bandes */
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+
+
+.galery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+</style>
+
+<!-- Séparateur visuel -->
+<div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
+
+
+<!-- SECTION DE LANCEMENT DU SITE (avec canvas confettis) -->
+<section class="celebration-section">
+  <div class="celebration-container">
+    <h2 class="celebration-title">🎉 Découvrez la nouvelle vitrine de STC Co !!! 🎉</h2>
+    <p class="celebration-text">
+    Notre site web fait peau neuve à l’occasion du NAPEC, une première version pleine d’énergie qui évoluera encore après l’événement.
+ ......et parce qu’une bonne nouvelle n’arrive jamais seule, notre brochure officielle est désormais disponible en FR et EN 
+    </p>
+
+    <div class="celebration-buttons">
+      <a href="http://www.stcco-dz.com" target="_blank" class="btn">🌐 Visiter le site</a>
+      <a href="http://www.stcco-dz.com/Brochure" target="_blank" class="btn">📖 Consulter la brochure</a>
+   <a href="assets/brochure-fr.pdf" download="STC_Brochure_FR.pdf" class="btn">
+        Télécharger 🇫🇷
+      </a>
+
+      <!-- 🇬🇧 Téléchargement PDF EN -->
+      <a href="assets/brochure-en.pdf" download="STC_Brochure_EN.pdf" class="btn">
+        Télécharger 🇬🇧
+      </a>
+   
+    </div>
+  </div>
+
+  <!-- Canvas confettis (ne pas modifier le style inline) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+</section>
+
+<style>
+/* 🌊 Fond bleu principal */
+.celebration-section {
+  position: relative;
+  color: white;
+  text-align: center;
+  padding: 60px 30px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* 🎉 Contenu principal (au-dessus du canvas) */
+.celebration-container {
+  position: relative;
+  z-index: 3;
+}
+
+.celebration-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.celebration-text {
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+
+/* 🔘 Boutons */
+.celebration-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn {
+  color: white;
+  background: #004c97;
+  font-weight: 600;
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #ffcc00;
+  color: #002b5c;
+  transform: translateY(-2px);
+}
+
+/* Canvas confettis */
+.confetti-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* important pour que les clics passent aux boutons */
+  z-index: 2;
+}
+</style>
+
+<script>
+/* Canvas confetti - Vanilla JS
+   - confettis continus légers + burst quand on clique un bouton
+   - facile à personnaliser (couleurs, quantité, gravité)
+*/
+document.addEventListener('DOMContentLoaded', () => {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+
+  // resize canvas to match CSS size & handle devicePixelRatio
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const cssWidth = canvas.clientWidth || canvas.offsetWidth || canvas.parentElement.offsetWidth;
+    const cssHeight = canvas.clientHeight || canvas.offsetHeight || canvas.parentElement.offsetHeight;
+    canvas.width = Math.max(1, Math.floor(cssWidth * dpr));
+    canvas.height = Math.max(1, Math.floor(cssHeight * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // scale drawing to CSS pixels
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // paramètres
+  const colors = ['#ff4757','#ffcc00','#2ed573','#1e90ff','#ffa502','#ff6b81','#9b59b6'];
+  const particles = [];
+  const MAX_PARTICLES = 140;     // max total
+  const GENTLE_SPAWN_PROB = 0.12; // probabilité d'apparition continue
+  const GRAVITY = 0.06;
+
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  function createParticle(x, y, force = 1) {
+   const size = rand(10, 28);
+    const shapes = ['rect', 'circle', 'triangle'];
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const angle = rand(0, Math.PI * 2);
+    const speed = rand(1, 5) * force;
+    return {
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - Math.abs(rand(0, 2) * force), // un peu de remontée initiale
+      size,
+      shape,
+      rotation: rand(0, Math.PI * 2),
+      rotationSpeed: rand(-0.25, 0.25),
+      color,
+      ttl: rand(180, 450) // durée de vie
+    };
+  }
+
+  function emit(x, y, count = 20, force = 1.0) {
+    for (let i = 0; i < count; i++) {
+      if (particles.length < MAX_PARTICLES) particles.push(createParticle(x, y, force));
+      else break;
+    }
+  }
+
+  function emitFromTop() {
+    const parent = canvas.parentElement;
+    const w = parent.clientWidth;
+    const x = rand(0, w);
+    emit(x, -10, Math.floor(rand(1, 4)), 1);
+  }
+
+  // animation
+  let last = performance.now();
+  function animate(now) {
+    const dt = Math.max(0.5, (now - last) / 16.666); // dt en "frames"
+    last = now;
+
+    // clear
+    ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+
+    // update & draw
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      // physique
+      p.vy += GRAVITY * dt;
+      p.vx += Math.sin((now + p.x) * 0.001) * 0.02 * dt; // vent léger
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rotation += p.rotationSpeed * dt;
+      p.ttl -= dt;
+
+      // dessin
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.ttl / 450));
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      ctx.fillStyle = p.color;
+
+      const s = p.size;
+      if (p.shape === 'rect') {
+        ctx.fillRect(-s / 2, -s / 2, s, s * 0.6);
+      } else if (p.shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(0, 0, s / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else { // triangle
+        ctx.beginPath();
+        ctx.moveTo(-s / 2, s / 2);
+        ctx.lineTo(s / 2, s / 2);
+        ctx.lineTo(0, -s / 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // suppression / recyclage
+      if (p.y > canvas.clientHeight + 60 || p.x < -60 || p.x > canvas.clientWidth + 60 || p.ttl <= 0) {
+        particles.splice(i, 1);
+      }
+    }
+
+    // apparition continue légère
+    if (Math.random() < GENTLE_SPAWN_PROB) emitFromTop();
+
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  // déclenchement d'un "burst" depuis le centre d'un élément (bouton)
+  function burstAtElement(el, amount = 40, force = 1.2) {
+    const rect = el.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+    const x = (rect.left + rect.width / 2) - canvasRect.left;
+    const y = (rect.top + rect.height / 2) - canvasRect.top;
+    emit(x, y, amount, force);
+  }
+
+  // attacher l'effet burst aux boutons (sur click) — laisse le lien s'ouvrir normalement
+  document.querySelectorAll('.celebration-buttons .btn').forEach(btn => {
+    btn.addEventListener('click', () => burstAtElement(btn, 48, 1.3));
+  });
+
+  // option : burst initial au chargement (décommente si tu veux)
+  // const parent = canvas.parentElement;
+  // emit(parent.clientWidth / 2, parent.clientHeight / 3, 160, 1.5);
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 📸 SECTION SUIVI DU NAPEC -->
+<section id="napec" class="py-20" style=" text-align: center;">
+  <div class="container mx-auto">
+    <h2 class="text-3xl font-bold text-blue-800 mb-6">📍 Suivi de l’Événement NAPEC</h2>
+    <p class="text-gray-700 mb-12 max-w-3xl mx-auto">
+      Retrouvez ci-dessous les visuels finaux de nos backlights exposés lors du NAPEC.  
+   
+    </p>
+
+    <!-- 🖼️ Galerie des backlights -->
+    <div class="gallery">
+      <img src="./images/STC Co backlight.jpeg" alt="Backlight 1">
+      <img src="./images/Krohne.jpeg" alt="Backlight 2">
+      <img src="./images/Samson (2).jpeg" alt="Backlight 3">
+      <img src="./images/Berthold (2).jpeg" alt="Backlight 4">
+      <img src="./images/Leser (2).jpeg" alt="Backlight 5">
+      <img src="./images/Protego (2).jpeg" alt="Backlight 6">
+    </div>
+  </div>
+</section>
+
+<!-- 🎨 STYLE -->
+<style>
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  padding: 0 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 320px; /* même hauteur visuelle */
+  object-fit: contain; /* affiche l’image entière sans recadrage */
+  background-color: #ffffff; /* fond blanc derrière les bandes */
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+
+
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+<!-- 
+  vidéo -->
+
+  <!-- Section Avis sur Stand 3D NAPEC -->
+<div id="stand-napec-section" style="text-align: center; margin-top: 60px;">
+  <h2 style="color: white; font-size: 28px; font-weight: bold;">🛠️ Voici notre stand final en 3D !!</h2>
+  <p style="font-size: 18px; font-style: italic;">Pour les curieux 👀, Je vous ai préparé un petit aperçu en 3D du stand ! ✨</p>
+
+  <!-- Vidéo 3D (remplacez src par le bon lien si besoin) -->
+  <video controls preload="auto" style="width: 70%; height: auto; border-radius: 12px; margin-top: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.4);">
+    <source src="./S.mp4" type="video/mp4">
+    Votre navigateur ne prend pas en charge la lecture vidéo.
+  </video>
+  
+</div>
+
+<!-- Séparateur visuel -->
+<div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
+
+
+  <!-- Félicteer les conceerné  -->
+
+
+  
+   <!-- :::::::::::::::::::::choisir ma carte -->
+
+ <h3> 🎀 Un duo, un style ! Choisissez le design parfait pour votre carte & votre badge 🎀</h3>
+ 
+     <select id="nameSelect1">
+      <option value="">-- Je choisis mon nom --</option>
+      <option value="M.Chouchar Said">M.Chouchar Said</option>
+      <option value="M.Chouchar Toufik">M.Chouchar Toufik</option>
+      <option value="M.Rabhi">M.Rabhi</option>
+      <option value="M.Boulariah">Mme.boulariah</option>
+      <option value="M.Bellatreche">M.Bellatreche</option>
+      <option value="M.Mostefaoui">M.Mostefaoui</option>
+   </select>
+  
+
+<select id="cardSelect" class="custom-select" onchange="showCardFaces()"  >
+  <option value="">-- Sélectionne une carte --</option>
+  <option value="Duo1">Duo carte & badge 1</option>
+  <option value="Duo2">Duo carte & badge 2</option>
+  <option value="Duo3" >Duo carte & badge 3</option>
+  <option value="Duo4" >Duo carte & badge 4</option>
+</select>
+
+  
+<div id="cardFaces" style="display:none; margin-top: 20px;">
+  <h4>Pour choisir votr duo préféré veuillez sélectionner une seule image puis cliquer sur le bouton "C’est celle-là"</h4>
+  <div class="image-gallery" id="cardSides" style="display: flex; justify-content: center; gap: 20px;">
+    <img id="frontFace" src="" alt="Avant de la carte" width="300" height="180" style="margin-top: 90px;" class="card-face" onclick="selectFace(this)">
+    <img id="backFace" src="" alt="Arrière de la carte" width="300" height="180" style="margin-top: 90px;" class="card-face" onclick="selectFace(this)">
+      <img id="badgeFront" src="" alt="Avant du badge" width="250" class="card-face"onclick="selectFace(this)">
+    <img id="badgeBack" src="" alt="Arrière du badge" width="250" class="card-face" onclick="selectFace(this)">
+  </div>
+</div>
+
+  <br>
+  <button class="custom-button" onclick="confirmChoice()">✅ C’est celle-là</button>
+</div>
+
+<!-- //////////////////////////// -->
+  <div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
+
+
+<!-- ///////////////////// -->
+
+        <!-- :::::::::::::::::::::choisir ma carte -->
+
+
+    <h3>
+      🎯 Choisissez votre photo préférée pour les supports de communication 🎯
+    </h3>
+
+    <select id="nameSelect" onchange="loadPhotos()">
+      <option value="">-- Je choisis mon nom --</option>
+      <option value="Chouchar">Mr.Chouchar</option>
+      <option value="Rabhi">Mr.Rabhi</option>
+      <option value="Mostefaoui">Mr.Mostefaoui</option>
+      <option value="Bellatreche">Mr.Bellatreche</option>
+      <option value="Naima">Naima</option>
+      <option value="Faycel">Faycel</option>
+      <option value="Sif_Eddine">Sif_Eddine</option>
+      <option value="Wahab">Wahab</option>
+      <option value="Amir">Amir</option>
+      <option value="Zied">Zied</option>
+      <option value="Nadia">Nadia</option>
+      <option value="lyna">Lyna</option>
+      <option value="Camelya">Camelya</option>
+      <option value="Amina">Amina</option>
+      <option value="Tinhinane">Tinhinane</option>
+      <option value="Rabea">Rabea</option>
+      <option value="Ihcene">Ihcene</option>
+      <option value="Faouzia">Faouzia</option>
+      <option value="Soumeya">Soumeya</option>
+      <option value="Cherif">Cherif</option>
+      <option value="Amer">Amer</option>
+      <option value="Fedoua">Fedoua</option>
+      <option value="Sidali">Sidali</option>
+      <option value="Salah">Salah</option>
+      <option value="Karim">Karim</option>
+      <option value="Amine">Amine</option>
+      <!-- Ajoute les autres noms -->
+    </select>
+
+    <div id="photoContainer" style="display: none">
+      <div class="photo-grid" id="photoGrid">
+        <img id="face" class="photo" onclick="selectPhoto(this)" alt="Face" />
+        <img id="gauche" class="photo" onclick="selectPhoto(this)" alt="Gauche" />
+        <img id="droite" class="photo" onclick="selectPhoto(this)" alt="Droite" />
+      </div>
+    </div>
+
+
+<button class="submit" onclick="submitChoice()">C’est celle-là !</button>
+ <button class="submit" onclick="downloadSelectedPhoto()">⬇️ Télécharger</button>
+
+ <!-- Division -->
+
+ <div class="form-section" style="margin-top: 60px;">
+  <label for="division-select" style="font-weight: bolder;font-size: larger;">Sélectionnez votre photo préférée et cliquez sur 'Télécharger': <br></label>
+  <select id="division-select" class="custom-select">
+    <option value="">-- Choisissez une division --</option>
+     <option value="administration">Administration</option>
+      <option value="water">Water</option>
+    <option value="petrochimie">Pétrochimie</option>
+    <option value="oilgas">Oil & Gas</option>
+     <option value="epc">EPC</option>
+    <option value="industrie">Industrie</option>
+    <option value="projet">Projet</option>
+  </select>
+</div>
+
+<div id="division-gallery" class="image-gallery"></div>
+
+<div id="download-section" style="display: none; text-align: center; margin-top: 20px;">
+  <button id="download-btn" class="custom-button" disabled>⬇️ Télécharger</button>
+</div>
+
+
+<!-- Photo global -->
+
+<div style="width: 700px; height: 2px; background-color:white; margin: 40px auto;"></div>
+
+<!-- Zone photo globale -->
+<div id="global-photo-section" style="text-align: center; margin-top: 30px;">
+  <img src="./S.webp" alt="Photo de groupe" style="max-width: 80%; height: auto; border-radius: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.9); border: #001527; border-width: 20px;">
+
+  <!-- Bouton de téléchargement -->
+  <div style="margin-top: 30px;">
+    <a href="./" download class="download-button">📥 Télécharger cette photo</a>
+  </div>
+</div>
+
+    <!-- BOUTON ET SECTION COMMENTAIRE -->
+      <div id="contact" style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
+<p  style=" font-size: 30px; margin-bottom: 20px; font-weight: bolder;">
+   🌐 Restons connectés 🌐 
+  </p>
+      <div style="margin-top: 50px;">
+  <p style="font-style: italic; font-size: 20px; margin-bottom: 20px; font-weight: bolder;">
+    🌱 Ce sont vos mots qui inspirent nos actions 🌱
+  </p>
+    <button id="commentBtn" class="submit" onclick="toggleComment()"> 🧠 Vous avez une suggestion ? Cliquez ici, on vous écoute !</button>
+    <div id="commentSection" style="display: none; margin-top: 20px;">
+      <textarea id="userComment" rows="4" cols="50" placeholder="✍️ Participer anonymement..." 
+        style="padding: 10px; border-radius: 8px; border: 2px solid #00529c; width: 80%; max-width: 500px;"></textarea>
+      <br />
+      <button class="submit" style="margin-top: 10px;" onclick="sendComment()">✉️ Envoyer</button>
+    </div>
+  </div>
+ <div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
+<!-- Napec  -->
+ <div id="countdown-container">
+  <div class="title">
+    <i class="fas fa-calendar-alt"></i> NAPEC 2026 arrive bientôt⏳, soyez prêts!
+  </div>
+  <div id="countdown">
+    <div class="time-box">
+      <div id="days" class="number">0</div>
+      <div class="label">Jours</div>
+    </div>
+    <div class="time-box">
+      <div id="hours" class="number">0</div>
+      <div class="label">Heures</div>
+    </div>
+    <div class="time-box">
+      <div id="minutes" class="number">0</div>
+      <div class="label">Minutes</div>
+    </div>
+    <div class="time-box">
+      <div id="seconds" class="number">0</div>
+      <div class="label">Secondes</div>
+    </div>
+  </div>
+  <div class="subtitle">
+    <i class="fas fa-map-marker-alt" style="font-weight: bolder;"></i> Rendez-vous à Oran du 6 au 8 octobre 2026
+  </div>
+</div>
+<!-- NAPEC -->
+
+<!-- //////////////////////////// -->
+  <div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
+<h2 id="quote"></h2>
+
+<!-- ///////////////////// -->
+  
+    <div id="particles-js"></div>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></>
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+   window.addEventListener('load', function () {
+    const loader = document.getElementById('loader');
+    
+    // Applique l'animation fade-out de 6 secondes
+    loader.classList.add('fade-out');
+    
+    // Cache complètement l'élément après l'animation de 6 secondes
+    setTimeout(function() {
+      loader.style.display = 'none';
+    }, 5000); // Correspond à la durée de l'animation
+  });
+
+
+
+      // Initialisation avec la clé publique EmailJS
+      (function () {
+        emailjs.init("M6n_2MNt34efhn_Jh"); // ← ta clé publique ici
+      })();
+
+      const photoGrid = document.getElementById("photoGrid");
+      let selected = "", name = "";
+
+      function loadPhotos() {
+        name = document.getElementById("nameSelect").value;
+        if (!name) return;
+        photoGrid.style.display = "flex";
+        document.getElementById("face").src = `photos/${name}_face.jpg`;
+        document.getElementById("gauche").src = `photos/${name}_gauche.jpg`;
+        document.getElementById("droite").src = `photos/${name}_droite.jpg`;
+        document.querySelectorAll(".photo").forEach((p) => p.classList.remove("selected"));
+        selected = "";
+        document.getElementById("photoContainer").style.display = "block";
+      }
+
+      function selectPhoto(img) {
+        document.querySelectorAll(".photo").forEach((p) => p.classList.remove("selected"));
+        img.classList.add("selected");
+        selected = img.id;
+      }
+
+      function submitChoice() {
+        if (!name || !selected) {
+          alert("Choisis ton nom et une photo 😅");
+          return;
+        }
+
+        const templateParams = {
+          name: name,
+          photo: selected,
+        };
+
+        emailjs
+          .send("service_fjq51ol", "template_fqybssb", templateParams)
+          .then(function (response) {
+              console.log("Success:", response);
+              alert("👍 Super !! On a bien noté votre choix royal 👑");
+          }, function (error) {
+              console.error("Error:", error);
+              alert("Erreur réseau ou configuration EmailJS 😢");
+          });
+
+        // Réinitialisation
+        document.getElementById("nameSelect").value = "";
+        document.getElementById("photoContainer").style.display = "none";
+        document.querySelectorAll(".photo").forEach((p) => p.classList.remove("selected"));
+        selected = "";
+      }
+      window.addEventListener('DOMContentLoaded', function () {
+  document.getElementById("nameSelect").selectedIndex = 0;
+});
+function loadPhotos() {
+  name = document.getElementById("nameSelect").value;
+
+  // Noms protégés par mot de passe
+  const protectedNames = {
+    "Rabhi": "Lynde Bradley",
+    "Mostefaoui": "Lynde Bradley",
+    "Chouchar": "Lynde Bradley",
+    "Naima": "Naima",
+  };
+
+  // Si le nom est protégé
+  if (protectedNames[name]) {
+    const pwd = prompt("Ce contenu est protégé. Veuillez entrer le mot de passe :");
+    if (pwd !== protectedNames[name]) {
+      alert("Mot de passe incorrect.");
+      // Réinitialiser le champ
+      document.getElementById("nameSelect").selectedIndex = 0;
+      return;
+    }
+  }
+
+  if (!name) return;
+  
+  photoGrid.style.display = "flex";
+  document.getElementById("face").src = `photos/${name}_face.jpg`;
+  document.getElementById("gauche").src = `photos/${name}_gauche.jpg`;
+  document.getElementById("droite").src = `photos/${name}_droite.jpg`;
+  document.querySelectorAll(".photo").forEach((p) => p.classList.remove("selected"));
+  selected = "";
+  document.getElementById("photoContainer").style.display = "block";
+}
+
+function downloadSelectedPhoto() {
+  if (!name || !selected) {
+    alert("Choisis ton nom et une photo à télécharger 😅");
+    return;
+ document.getElementById("photoContainer").innerHTML = '';
+      document.getElementById("nomSelect").value = '';
+  }
+      
+   
+////////////////////////////////////
+
+  const fileName = `photos/${name}_${selected}.jpg`;
+  const link = document.createElement("a");
+  link.href = fileName;
+  link.download = `${name}_${selected}.jpg`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+const divisionImages = {
+  administration: ['admin1.jpg','admin2.jpg'],
+  water: ['water1.jpg', 'water2.jpg'],
+  petrochimie: ['petro1.jpg'],
+  oilgas: ['oil1.jpg', 'oil2.jpg'],
+  epc: ['epc1.jpg', 'epc2.jpg'],
+  industrie: ['industrie1.jpg'],
+  projet: ['projet1.jpg', 'projet2.jpg']
+};
+localStorage.removeItem('selectedDivision');
+const select = document.getElementById('division-select');
+const gallery = document.getElementById('division-gallery');
+const downloadBtn = document.getElementById('download-btn');
+const downloadSection = document.getElementById('download-section');
+
+let selectedImage = null;
+
+
+select.addEventListener('change', () => {
+  const value = select.value;
+  localStorage.setItem('selectedDivision', value); // 🔹 Sauvegarde la sélection
+  updateGallery(value); // 🔹 Appelle la nouvelle fonction
+});
+ 
+    
+function updateGallery(value) {
+  gallery.innerHTML = '';
+  selectedImage = null;
+  downloadBtn.disabled = true;
+
+  if (value && divisionImages[value]) {
+    divisionImages[value].forEach(imgName => {
+      const img = document.createElement('img');
+      img.src = `./images/${imgName}`;
+      img.alt = imgName;
+      img.addEventListener('click', () => {
+        document.querySelectorAll('.image-gallery img').forEach(i => i.classList.remove('selected'));
+        img.classList.add('selected');
+        selectedImage = img.src;
+        downloadBtn.disabled = false;
+      });
+      gallery.appendChild(img);
+    });
+    downloadSection.style.display = 'block';
+  } else {
+    downloadSection.style.display = 'none';
+  }
+}
+
+
+downloadBtn.addEventListener('click', () => {
+  if (selectedImage) {
+    const a = document.createElement('a');
+    a.href = selectedImage;
+    a.download = selectedImage.split('/').pop();
+    a.click();
+  }
+  // Réinitialiser le menu déroulant
+select.value = '';
+localStorage.removeItem('selectedDivision');
+
+// Vider les photos
+gallery.innerHTML = '';
+
+// Masquer la section de téléchargement et désactiver le bouton
+downloadSection.style.display = 'none';
+downloadBtn.disabled = true;
+});
+/////////////////////////////
+
+///////////////////////////////
+      tsParticles.load("tsparticles", {
+      fullScreen: { enable: false },
+      particles: {
+        number: {
+          value: 9,
+          density: {
+            enable: true,
+            area: 800
+          }
+        },
+        color: {
+          color:"#fff",
+        },
+        shape: {
+          type: "circle"
+        },
+
+        opacity: {
+          value: 0.5
+        },
+        size: {
+          value: 150,
+          random: true
+        },
+        move: {
+          enable: true,
+          speed: 0.9,
+          direction: "none",
+          random: false,
+          straight: false,
+          outModes: {
+            default: "out"
+          }
+        },
+      },
+      interactivity: {
+        events: {
+          onHover: {
+            enable: true,
+            mode: "repulse"
+          }
+        },
+        modes: {
+          repulse: {
+            distance: 600,
+          }
+        }
+      },
+      detectRetina: true
+    });
+    </script>
+    <script type="text/javascript"
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+
+</script>
+<script type="text/javascript">
+(function(){
+  emailjs.init({
+    publicKey: "M6n_2MNt34efhn_Jh",
+  });
+})();
+function toggleComment() {
+  const section = document.getElementById("commentSection");
+  section.style.display = section.style.display === "none" ? "block" : "none";
+}
+
+function sendComment() {
+  const comment = document.getElementById("userComment").value.trim();
+
+  if (!comment) {
+    alert("📝 Merci d’écrire un petit mot avant d’envoyer !");
+    return;
+  }
+
+  const commentParams = {
+    comment: comment,
+    name: name || "Anonyme",
+  };
+
+  emailjs.send("service_fjq51ol", "template_esmn237", commentParams)
+    .then(function (response) {
+      alert("💬 Merci pour ton message ! Il est bien arrivé.");
+      document.getElementById("userComment").value = "";
+      document.getElementById("commentSection").style.display = "none";
+    }, function (error) {
+      console.error("Erreur:", error);
+      alert("Oups 😓 Une erreur est survenue...");
+    });
+}
+
+// localStorage.removeItem('selectedDivision');
+// document.addEventListener("DOMContentLoaded", function () {
+//   document.getElementById("divisionSelect").selectedIndex = 0;
+// });
+
+document.addEventListener("DOMContentLoaded", function () {
+  // Forcer la réinitialisation de la sélection
+  const select = document.getElementById("division-select");
+  if (select) {
+    select.selectedIndex = 0; // Cela sélectionne la première option
+  }
+
+  // Supprimer la division mémorisée (au cas où)
+  localStorage.removeItem("selectedDivision");
+});
+</script>
+<footer>
+  © Fedoua 2025 (Tous droits réservés)
+</footer>
+<script>
+  const targetDate = new Date("2026-10-06T00:00:00").getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("countdown").innerHTML = "<div>NAPEC est là !</div>";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+<script>
+const quotes = [
+  " 💡Petits détails, grandes réussites💡",
+   "💡Les meilleures idées naissent du partage💡",
+  "💡Une seule idée peut faire toute la différence💡",
+  "💡Ensemble, on va plus loin, surtout en marketing💡",
+  "💡Le marketing commence là où l’écoute devient stratégie💡",
+  "💡Une bonne idée ne sert à rien si elle reste dans un tiroir💡",
+  "💡Il n’y a pas de petites idées, seulement des idées non exprimées💡",
+  "💡Chaque voix compte, chaque idée construit notre impact💡",
+  "💡Le client change chaque jour. Nos idées aussi💡",
+  "💡Le marketing n’est pas un service, c’est un état d’esprit💡"
+
+];
+document.getElementById("quote").innerText = quotes[Math.floor(Math.random() * quotes.length)];
+</script>
+<!-- gestion des cartes  -->
+  <script>
+  const cardImages = {
+    Duo1: {
+      front: './photos/carte1_avant.png',
+      back: './photos/carte1_arriere.png',
+    badgeFront: './photos/badge1_avant.png',
+    badgeBack: './photos/badge1_arriere.png'
+    },
+    Duo2: {
+      front: './photos/carte2_avant.png',
+      back: './photos/carte2_arriere.png',
+          badgeFront: './photos/badge2_avant.png',
+    badgeBack: './photos/badge2_arriere.png'
+    },
+    Duo3: {
+      front: './photos/carte3_avant.png',
+      back: './photos/carte3_arriere.png',
+          badgeFront: './photos/badge3_avant.png',
+    badgeBack: './photos/badge3_arriere.png'
+    },
+    Duo4: {
+      front: './photos/carte4_avant.png',
+      back: './photos/carte4_arriere.png',
+          badgeFront: './photos/badge4_avant.png',
+    badgeBack: './photos/badge4_arriere.png'
+    }
+  };
+  
+  // function showCardFaces() {
+  //   const selectedCard = document.getElementById('cardSelect').value;
+  //   if (selectedCard && cardImages[selectedCard]) {
+  //     document.getElementById('frontFace').src = cardImages[selectedCard].front;
+  //     document.getElementById('backFace').src = cardImages[selectedCard].back;
+  //     document.getElementById('cardFaces').style.display = 'block';
+  //   } else {
+  //     document.getElementById('cardFaces').style.display = 'none';
+  //   }
+  // }
+  function showCardFaces() {
+  const selectedCard = document.getElementById('cardSelect').value;
+  if (selectedCard && cardImages[selectedCard]) {
+    const images = cardImages[selectedCard];
+    document.getElementById('frontFace').src = images.front;
+    document.getElementById('backFace').src = images.back;
+    document.getElementById('badgeFront').src = images.badgeFront;
+    document.getElementById('badgeBack').src = images.badgeBack;
+    document.getElementById('cardFaces').style.display = 'block';
+  } else {
+    document.getElementById('cardFaces').style.display = 'none';
+  }
+}
+let duoMessageShown = false; // Pour ne l’afficher qu’une seule fois
+
+function notifyDuoInfo() {
+  if (duoMessageShown) return; // ne pas répéter
+
+  const name = document.getElementById('nameSelect1')?.value || 'utilisateur';
+
+  alert(`ℹ️ Si aucun duo ne vous plaît, gardez bien votre nom sélectionné, puis allez dans la section “Connectons ensemble” pour nous le dire
+
+`);
+
+  duoMessageShown = true;
+}
+
+  
+  function confirmChoice() {
+  const name = document.getElementById('nameSelect1').value;
+  const card = document.getElementById('cardSelect').value;
+
+  if (!name || !card) {
+    alert("Merci de sélectionner d'abord von nom puis un duo 😊!");
+    return;
+  }
+
+  // Message de confirmation
+  alert(`${name}, vous avez choisi le ${card} comme votre duo préférée🌸!`);
+
+   // Déterminer le lien de l'image de la carte sélectionnée
+    const imageUrl = cardImages[card]?.front || "";
+
+    // Envoi via EmailJS
+    emailjs.send("service_fjq51ol", "template_fqybssb",{
+  name: name,
+  card: card
+    }).then(function(response) {
+      alert(`Merci ${name} 🌟  C’est tout bon, votre duo est parti par email ! Le design retenu sera celui qui aura remporté le plus de votes`);
+      // Optionnel : reset du formulaire
+      document.getElementById('nameSelect1').selectedIndex = 0;
+      document.getElementById('cardSelect').selectedIndex = 0;
+    }, function(error) {
+      alert("Erreur lors de l'envoi : " + JSON.stringify(error));
+    });
+  // Réinitialiser les champs
+  document.getElementById('nameSelect1').value = '';
+  document.getElementById('cardSelect').value = '';
+
+  // Cacher les images
+  document.getElementById('cardFaces').style.display = 'none';
+
+  // Vider les src des images (pour ne pas laisser les anciennes visibles en HTML)
+  document.getElementById('frontFace').src = '';
+  document.getElementById('backFace').src = '';
+}
+
+    function selectFace(imgElement) {
+    document.querySelectorAll('.card-face').forEach(img => {
+      img.classList.remove('selected');
+    });
+    imgElement.classList.add('selected');
+
+
+  }
+</script>
+
+
+<script>
+  const text = "Bienvenue dans votre espace marketing!";
+  let index = 0;
+
+  function type() {
+    if (index < text.length) {
+      document.getElementById("typed-text").innerHTML += text.charAt(index);
+      index++;
+      setTimeout(type, 100);
+    } else {
+      setTimeout(() => {
+        document.getElementById("typed-text").innerHTML = "";
+        index = 0;
+        type();
+      }, 3000);
+    }
+  }
+
+
+  
+  // Lancer l'effet de frappe quand la page est chargée
+  window.addEventListener("load", type);
+
+  // Remonter en haut de la page au chargement
+  window.addEventListener("load", function () {
+    window.scrollTo(0, 0);
+  });
+</script>
+  <!-- Clebration -->
+<script src="https://cdn.jsdelivr.net/npm/confetti-js@0.0.18/dist/index.min.js"></script>
+<script>
+  const confettiSettings = {
+    target: 'confetti-canvas',
+    max: 100,
+    size: 1.2,
+    animate: true,
+    props: ['circle', 'square', 'triangle'],
+    colors: [[255,255,255],[0,82,156],[255,215,0],[255,69,0]],
+    clock: 15,
+    rotate: true,
+    start_from_edge: false,
+    respawn: true,
+    width: window.innerWidth,
+    height: 300
+  };
+
+  const confetti = new ConfettiGenerator(confettiSettings);
+  confetti.render();
+</script>
+
+  </body>
+  <script> window.onload = function() {
+  window.scrollTo(0, 0);
+  document.getElementById('nameSelect1').value = '';
+    document.getElementById('cardSelect').value = '';
+    document.getElementById('cardFaces').style.display = 'none';
+    document.getElementById('frontFace').src = '';
+    document.getElementById('backFace').src = '';
+};</script>
+</html>
