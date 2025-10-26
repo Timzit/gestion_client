@@ -144,8 +144,63 @@ card-face { border: 4px solid white; border-radius: 10px; cursor: pointer; trans
   </div>
 </header>
 
+<div id="tsparticles"></div>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <script>
+    tsParticles.load("tsparticles", {
+      fullScreen: { enable: false },
+      particles: {
+        number: {
+          value: 6,
+          density: {
+            enable: true,
+            area: 800
+          }
+        },
+        color: {
+          color:"#fff",
+        },
+        shape: {
+          type: "circle"
+        },
+
+        opacity: {
+          value: 0.5
+        },
+        size: {
+          value: 150,
+          random: true
+        },
+        move: {
+          enable: true,
+          speed: 0.6,
+          direction: "none",
+          random: false,
+          straight: false,
+          outModes: {
+            default: "out"
+          }
+        },
+      },
+      interactivity: {
+        events: {
+          onHover: {
+            enable: true,
+            mode: "repulse"
+          }
+        },
+        modes: {
+          repulse: {
+            distance: 600,
+          }
+        }
+      },
+      detectRetina: true
+    });
+  </script>
 
  <!-- 📸 SECTION SUIVI DU NAPEC -->
+  <p id="typed-text" style="font-weight: bolder; font-size: 40px;"></p>
 <!-- ========== COLLER DANS <body> ========== -->
 <style>
 /* ===== Layout général ===== */
@@ -157,7 +212,7 @@ card-face { border: 4px solid white; border-radius: 10px; cursor: pointer; trans
 .btn.secondary { background:#00529c; }
 .small { padding:6px 10px; font-size:0.9rem; }
 .info { color:#00529c; font-size:0.95rem; }
-
+#tsparticles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
 /* ===== Warning (persistent) ===== */
 .warning-box {
   display:none;
@@ -342,6 +397,140 @@ async function downloadSelectedAsZip(){
 }
 
 downloadSelected.addEventListener('click', downloadSelectedAsZip);
+document.addEventListener('DOMContentLoaded', () => {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+
+  // resize canvas to match CSS size & handle devicePixelRatio
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const cssWidth = canvas.clientWidth || canvas.offsetWidth || canvas.parentElement.offsetWidth;
+    const cssHeight = canvas.clientHeight || canvas.offsetHeight || canvas.parentElement.offsetHeight;
+    canvas.width = Math.max(1, Math.floor(cssWidth * dpr));
+    canvas.height = Math.max(1, Math.floor(cssHeight * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // scale drawing to CSS pixels
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // paramètres
+  const colors = ['#ff4757','#ffcc00','#2ed573','#1e90ff','#ffa502','#ff6b81','#9b59b6'];
+  const particles = [];
+  const MAX_PARTICLES = 140;     // max total
+  const GENTLE_SPAWN_PROB = 0.12; // probabilité d'apparition continue
+  const GRAVITY = 0.06;
+
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  function createParticle(x, y, force = 1) {
+   const size = rand(10, 28);
+    const shapes = ['rect', 'circle', 'triangle'];
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const angle = rand(0, Math.PI * 2);
+    const speed = rand(1, 5) * force;
+    return {
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - Math.abs(rand(0, 2) * force), // un peu de remontée initiale
+      size,
+      shape,
+      rotation: rand(0, Math.PI * 2),
+      rotationSpeed: rand(-0.25, 0.25),
+      color,
+      ttl: rand(180, 450) // durée de vie
+    };
+  }
+
+  function emit(x, y, count = 20, force = 1.0) {
+    for (let i = 0; i < count; i++) {
+      if (particles.length < MAX_PARTICLES) particles.push(createParticle(x, y, force));
+      else break;
+    }
+  }
+
+  function emitFromTop() {
+    const parent = canvas.parentElement;
+    const w = parent.clientWidth;
+    const x = rand(0, w);
+    emit(x, -10, Math.floor(rand(1, 4)), 1);
+  }
+
+  // animation
+  let last = performance.now();
+  function animate(now) {
+    const dt = Math.max(0.5, (now - last) / 16.666); // dt en "frames"
+    last = now;
+
+    // clear
+    ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+
+    // update & draw
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      // physique
+      p.vy += GRAVITY * dt;
+      p.vx += Math.sin((now + p.x) * 0.001) * 0.02 * dt; // vent léger
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rotation += p.rotationSpeed * dt;
+      p.ttl -= dt;
+
+      // dessin
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.ttl / 450));
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      ctx.fillStyle = p.color;
+
+      const s = p.size;
+      if (p.shape === 'rect') {
+        ctx.fillRect(-s / 2, -s / 2, s, s * 0.6);
+      } else if (p.shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(0, 0, s / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else { // triangle
+        ctx.beginPath();
+        ctx.moveTo(-s / 2, s / 2);
+        ctx.lineTo(s / 2, s / 2);
+        ctx.lineTo(0, -s / 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // suppression / recyclage
+      if (p.y > canvas.clientHeight + 60 || p.x < -60 || p.x > canvas.clientWidth + 60 || p.ttl <= 0) {
+        particles.splice(i, 1);
+      }
+    }
+
+    // apparition continue légère
+    if (Math.random() < GENTLE_SPAWN_PROB) emitFromTop();
+
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  // déclenchement d'un "burst" depuis le centre d'un élément (bouton)
+  function burstAtElement(el, amount = 40, force = 1.2) {
+    const rect = el.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+    const x = (rect.left + rect.width / 2) - canvasRect.left;
+    const y = (rect.top + rect.height / 2) - canvasRect.top;
+    emit(x, y, amount, force);
+  }
+
+  // attacher l'effet burst aux boutons (sur click) — laisse le lien s'ouvrir normalement
+  document.querySelectorAll('.celebration-buttons .btn').forEach(btn => {
+    btn.addEventListener('click', () => burstAtElement(btn, 48, 1.3));
+  });
+
+  // option : burst initial au chargement (décommente si tu veux)
+  // const parent = canvas.parentElement;
+  // emit(parent.clientWidth / 2, parent.clientHeight / 3, 160, 1.5);
+});
 </script>
 
 
@@ -387,93 +576,12 @@ downloadSelected.addEventListener('click', downloadSelectedAsZip);
   
 </div>
 
-<!-- Séparateur visuel -->
-<div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
 
 
-  <!-- Félicteer les conceerné  -->
 
 
-<section id="napec" class="py-20" style=" text-align: center;">
-  <div class="container mx-auto">
-    <h2 class="text-3xl font-bold text-blue-800 mb-6">📍 Suivi de l’Événement NAPEC</h2>
-    <p class="text-gray-700 mb-12 max-w-3xl mx-auto">
+<style>
   
-    </p>
-
-    <!-- 🖼️ Galerie des backlights -->
-    <div class="galery">
-      <img src="./images/1.webp" alt="Backlight 1">
-      <img src="./images/3.webp" alt="Backlight 2">
-      <img src="./images/4.webp" alt="Backlight 3">
-     <img src="./images/6.webp" alt="Backlight 3">
-    </div>
-  </div>
-</section>
-
- 
-
-<!-- 🎨 STYLE -->
-<style>
-.galery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 20px;
-  justify-items: center;
-  padding: 0 20px;
-}
-
-.galery img {
-  width:100%;
-  height: auto; /* même hauteur visuelle */
-  object-fit: contain; /* affiche l’image entière sans recadrage */
-  background-color: #ffffff; /* fond blanc derrière les bandes */
-  border-radius: 15px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-
-
-.galery img:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-}
-</style>
-
-<!-- Séparateur visuel -->
-<div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
-
-
-<!-- SECTION DE LANCEMENT DU SITE (avec canvas confettis) -->
-<section class="celebration-section">
-  <div class="celebration-container">
-    <h2 class="celebration-title">🎉 Découvrez la nouvelle vitrine de STC Co !!! 🎉</h2>
-    <p class="celebration-text">
-    Notre site web fait peau neuve à l’occasion du NAPEC, une première version pleine d’énergie qui évoluera encore après l’événement.
- ......et parce qu’une bonne nouvelle n’arrive jamais seule, notre brochure officielle est désormais disponible en FR et EN 
-    </p>
-
-    <div class="celebration-buttons">
-      <a href="http://www.stcco-dz.com" target="_blank" class="btn">🌐 Visiter le site</a>
-      <a href="http://www.stcco-dz.com/Brochure" target="_blank" class="btn">📖 Consulter la brochure</a>
-   <a href="assets/brochure-fr.pdf" download="STC_Brochure_FR.pdf" class="btn">
-        Télécharger 🇫🇷
-      </a>
-
-      <!-- 🇬🇧 Téléchargement PDF EN -->
-      <a href="assets/brochure-en.pdf" download="STC_Brochure_EN.pdf" class="btn">
-        Télécharger 🇬🇧
-      </a>
-   
-    </div>
-  </div>
-
-  <!-- Canvas confettis (ne pas modifier le style inline) -->
-  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
-</section>
-
-<style>
 /* 🌊 Fond bleu principal */
 .celebration-section {
   position: relative;
@@ -678,6 +786,96 @@ document.addEventListener('DOMContentLoaded', () => {
   // const parent = canvas.parentElement;
   // emit(parent.clientWidth / 2, parent.clientHeight / 3, 160, 1.5);
 });
+ tsParticles.load("tsparticles", {
+      fullScreen: { enable: false },
+      particles: {
+        number: {
+          value: 9,
+          density: {
+            enable: true,
+            area: 800
+          }
+        },
+        color: {
+          color:"#fff",
+        },
+        shape: {
+          type: "circle"
+        },
+
+        opacity: {
+          value: 0.5
+        },
+        size: {
+          value: 150,
+          random: true
+        },
+        move: {
+          enable: true,
+          speed: 0.9,
+          direction: "none",
+          random: false,
+          straight: false,
+          outModes: {
+            default: "out"
+          }
+        },
+      },
+      interactivity: {
+        events: {
+          onHover: {
+            enable: true,
+            mode: "repulse"
+          }
+        },
+        modes: {
+          repulse: {
+            distance: 600,
+          }
+        }
+      },
+      detectRetina: true
+    });
+    </script>
+    <script type="text/javascript"
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+
+</script>
+<script type="text/javascript">
+(function(){
+  emailjs.init({
+    publicKey: "M6n_2MNt34efhn_Jh",
+  });
+})();
+function toggleComment() {
+  const section = document.getElementById("commentSection");
+  section.style.display = section.style.display === "none" ? "block" : "none";
+}
+
+function sendComment() {
+  const comment = document.getElementById("userComment").value.trim();
+
+  if (!comment) {
+    alert("📝 Merci d’écrire un petit mot avant d’envoyer !");
+    return;
+  }
+
+  const commentParams = {
+    comment: comment,
+    name: name || "Anonyme",
+  };
+
+  emailjs.send("service_fjq51ol", "template_esmn237", commentParams)
+    .then(function (response) {
+      alert("💬 Merci pour ton message ! Il est bien arrivé.");
+      document.getElementById("userComment").value = "";
+      document.getElementById("commentSection").style.display = "none";
+    }, function (error) {
+      console.error("Erreur:", error);
+      alert("Oups 😓 Une erreur est survenue...");
+    });
+}
+
 </script>
 
 
@@ -693,54 +891,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-<!-- 📸 SECTION SUIVI DU NAPEC -->
-<section id="napec" class="py-20" style=" text-align: center;">
-  <div class="container mx-auto">
-    <h2 class="text-3xl font-bold text-blue-800 mb-6">📍 Suivi de l’Événement NAPEC</h2>
-    <p class="text-gray-700 mb-12 max-w-3xl mx-auto">
-      Retrouvez ci-dessous les visuels finaux de nos backlights exposés lors du NAPEC.  
-   
-    </p>
-
-    <!-- 🖼️ Galerie des backlights -->
-    <div class="gallery">
-      <img src="./images/STC Co backlight.jpeg" alt="Backlight 1">
-      <img src="./images/Krohne.jpeg" alt="Backlight 2">
-      <img src="./images/Samson (2).jpeg" alt="Backlight 3">
-      <img src="./images/Berthold (2).jpeg" alt="Backlight 4">
-      <img src="./images/Leser (2).jpeg" alt="Backlight 5">
-      <img src="./images/Protego (2).jpeg" alt="Backlight 6">
-    </div>
-  </div>
-</section>
-
-<!-- 🎨 STYLE -->
-<style>
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 20px;
-  justify-items: center;
-  padding: 0 20px;
-}
-
-.gallery img {
-  width: 100%;
-  height: 320px; /* même hauteur visuelle */
-  object-fit: contain; /* affiche l’image entière sans recadrage */
-  background-color: #ffffff; /* fond blanc derrière les bandes */
-  border-radius: 15px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-
-
-.gallery img:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-}
-</style>
 
 
 
@@ -754,160 +904,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   
-<!-- 
-  vidéo -->
-
-  <!-- Section Avis sur Stand 3D NAPEC -->
-<div id="stand-napec-section" style="text-align: center; margin-top: 60px;">
-  <h2 style="color: white; font-size: 28px; font-weight: bold;">🛠️ Voici notre stand final en 3D !!</h2>
-  <p style="font-size: 18px; font-style: italic;">Pour les curieux 👀, Je vous ai préparé un petit aperçu en 3D du stand ! ✨</p>
-
-  <!-- Vidéo 3D (remplacez src par le bon lien si besoin) -->
-  <video controls preload="auto" style="width: 70%; height: auto; border-radius: 12px; margin-top: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.4);">
-    <source src="./S.mp4" type="video/mp4">
-    Votre navigateur ne prend pas en charge la lecture vidéo.
-  </video>
-  
-</div>
-
-<!-- Séparateur visuel -->
-<div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
 
 
-  <!-- Félicteer les conceerné  -->
 
-
-  
-   <!-- :::::::::::::::::::::choisir ma carte -->
-
- <h3> 🎀 Un duo, un style ! Choisissez le design parfait pour votre carte & votre badge 🎀</h3>
- 
-     <select id="nameSelect1">
-      <option value="">-- Je choisis mon nom --</option>
-      <option value="M.Chouchar Said">M.Chouchar Said</option>
-      <option value="M.Chouchar Toufik">M.Chouchar Toufik</option>
-      <option value="M.Rabhi">M.Rabhi</option>
-      <option value="M.Boulariah">Mme.boulariah</option>
-      <option value="M.Bellatreche">M.Bellatreche</option>
-      <option value="M.Mostefaoui">M.Mostefaoui</option>
-   </select>
-  
-
-<select id="cardSelect" class="custom-select" onchange="showCardFaces()"  >
-  <option value="">-- Sélectionne une carte --</option>
-  <option value="Duo1">Duo carte & badge 1</option>
-  <option value="Duo2">Duo carte & badge 2</option>
-  <option value="Duo3" >Duo carte & badge 3</option>
-  <option value="Duo4" >Duo carte & badge 4</option>
-</select>
-
-  
-<div id="cardFaces" style="display:none; margin-top: 20px;">
-  <h4>Pour choisir votr duo préféré veuillez sélectionner une seule image puis cliquer sur le bouton "C’est celle-là"</h4>
-  <div class="image-gallery" id="cardSides" style="display: flex; justify-content: center; gap: 20px;">
-    <img id="frontFace" src="" alt="Avant de la carte" width="300" height="180" style="margin-top: 90px;" class="card-face" onclick="selectFace(this)">
-    <img id="backFace" src="" alt="Arrière de la carte" width="300" height="180" style="margin-top: 90px;" class="card-face" onclick="selectFace(this)">
-      <img id="badgeFront" src="" alt="Avant du badge" width="250" class="card-face"onclick="selectFace(this)">
-    <img id="badgeBack" src="" alt="Arrière du badge" width="250" class="card-face" onclick="selectFace(this)">
-  </div>
-</div>
-
-  <br>
-  <button class="custom-button" onclick="confirmChoice()">✅ C’est celle-là</button>
-</div>
-
-<!-- //////////////////////////// -->
-  <div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
-
-
-<!-- ///////////////////// -->
-
-        <!-- :::::::::::::::::::::choisir ma carte -->
-
-
-    <h3>
-      🎯 Choisissez votre photo préférée pour les supports de communication 🎯
-    </h3>
-
-    <select id="nameSelect" onchange="loadPhotos()">
-      <option value="">-- Je choisis mon nom --</option>
-      <option value="Chouchar">Mr.Chouchar</option>
-      <option value="Rabhi">Mr.Rabhi</option>
-      <option value="Mostefaoui">Mr.Mostefaoui</option>
-      <option value="Bellatreche">Mr.Bellatreche</option>
-      <option value="Naima">Naima</option>
-      <option value="Faycel">Faycel</option>
-      <option value="Sif_Eddine">Sif_Eddine</option>
-      <option value="Wahab">Wahab</option>
-      <option value="Amir">Amir</option>
-      <option value="Zied">Zied</option>
-      <option value="Nadia">Nadia</option>
-      <option value="lyna">Lyna</option>
-      <option value="Camelya">Camelya</option>
-      <option value="Amina">Amina</option>
-      <option value="Tinhinane">Tinhinane</option>
-      <option value="Rabea">Rabea</option>
-      <option value="Ihcene">Ihcene</option>
-      <option value="Faouzia">Faouzia</option>
-      <option value="Soumeya">Soumeya</option>
-      <option value="Cherif">Cherif</option>
-      <option value="Amer">Amer</option>
-      <option value="Fedoua">Fedoua</option>
-      <option value="Sidali">Sidali</option>
-      <option value="Salah">Salah</option>
-      <option value="Karim">Karim</option>
-      <option value="Amine">Amine</option>
-      <!-- Ajoute les autres noms -->
-    </select>
-
-    <div id="photoContainer" style="display: none">
-      <div class="photo-grid" id="photoGrid">
-        <img id="face" class="photo" onclick="selectPhoto(this)" alt="Face" />
-        <img id="gauche" class="photo" onclick="selectPhoto(this)" alt="Gauche" />
-        <img id="droite" class="photo" onclick="selectPhoto(this)" alt="Droite" />
-      </div>
-    </div>
-
-
-<button class="submit" onclick="submitChoice()">C’est celle-là !</button>
- <button class="submit" onclick="downloadSelectedPhoto()">⬇️ Télécharger</button>
-
- <!-- Division -->
-
- <div class="form-section" style="margin-top: 60px;">
-  <label for="division-select" style="font-weight: bolder;font-size: larger;">Sélectionnez votre photo préférée et cliquez sur 'Télécharger': <br></label>
-  <select id="division-select" class="custom-select">
-    <option value="">-- Choisissez une division --</option>
-     <option value="administration">Administration</option>
-      <option value="water">Water</option>
-    <option value="petrochimie">Pétrochimie</option>
-    <option value="oilgas">Oil & Gas</option>
-     <option value="epc">EPC</option>
-    <option value="industrie">Industrie</option>
-    <option value="projet">Projet</option>
-  </select>
-</div>
-
-<div id="division-gallery" class="image-gallery"></div>
-
-<div id="download-section" style="display: none; text-align: center; margin-top: 20px;">
-  <button id="download-btn" class="custom-button" disabled>⬇️ Télécharger</button>
-</div>
-
-
-<!-- Photo global -->
-
-<div style="width: 700px; height: 2px; background-color:white; margin: 40px auto;"></div>
-
-<!-- Zone photo globale -->
-<div id="global-photo-section" style="text-align: center; margin-top: 30px;">
-  <img src="./S.webp" alt="Photo de groupe" style="max-width: 80%; height: auto; border-radius: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.9); border: #001527; border-width: 20px;">
-
-  <!-- Bouton de téléchargement -->
-  <div style="margin-top: 30px;">
-    <a href="./" download class="download-button">📥 Télécharger cette photo</a>
-  </div>
-</div>
+       
 
     <!-- BOUTON ET SECTION COMMENTAIRE -->
       <div id="contact" style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
@@ -951,7 +951,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
   </div>
   <div class="subtitle">
-    <i class="fas fa-map-marker-alt" style="font-weight: bolder;"></i> Rendez-vous à Oran du 6 au 8 octobre 2026
+    <i class="fas fa-map-marker-alt" style="font-weight: bolder;"></i>On se retrouve au prochain NAPEC!
   </div>
 </div>
 <!-- NAPEC -->
@@ -1267,6 +1267,9 @@ document.addEventListener("DOMContentLoaded", function () {
   localStorage.removeItem("selectedDivision");
 });
 </script>
+<div id="particles-js"></div>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+
 <footer>
   © Fedoua 2025 (Tous droits réservés)
 </footer>
@@ -1487,5 +1490,24 @@ function notifyDuoInfo() {
     document.getElementById('cardFaces').style.display = 'none';
     document.getElementById('frontFace').src = '';
     document.getElementById('backFace').src = '';
-};</script>
+};
+<script>
+  const text = "Bienvenue dans votre espace marketing!";
+  let index = 0;
+
+  function type() {
+    if (index < text.length) {
+      document.getElementById("typed-text").innerHTML += text.charAt(index);
+      index++;
+      setTimeout(type, 100);
+    } else {
+      setTimeout(() => {
+        document.getElementById("typed-text").innerHTML = "";
+        index = 0;
+        type();
+      }, 3000);
+    }
+  }
+
+</script>
 </html>
