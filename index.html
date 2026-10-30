@@ -110,6 +110,37 @@ card-face { border: 4px solid white; border-radius: 10px; cursor: pointer; trans
   .contact-button { width: 50px; height: 50px; }
   .contact-label { font-size: 10px; }
 }
+
+/* NAPEC contacts – interface compacte */
+#napecContacts{max-width:1180px;margin:35px auto;padding:24px;background:#f4f7fb;color:#17324d;border-radius:16px;text-align:left;box-shadow:0 12px 35px rgba(0,0,0,.15)}
+#napecContacts h2,#napecContacts h3{color:#00529c;margin:0 0 12px}
+#napecContacts>p{color:#526579;margin:0 0 14px}
+#napecContactForm{background:#fff;border:1px solid #dce5ef;border-radius:12px;padding:16px;margin:14px 0}
+.napec-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.napec-form-grid>div{min-width:0}
+.napec-form-grid label{display:block;font-size:12px;font-weight:700;color:#40566c;margin:0 0 4px}
+.napec-form-grid input,.napec-form-grid select,.napec-form-grid textarea{box-sizing:border-box;width:100%;margin:0;padding:9px 10px;border:1px solid #cbd6e2;border-radius:7px;font:14px "Segoe UI",sans-serif;color:#17324d;background:#fff}
+.napec-form-grid textarea{min-height:70px;resize:vertical}
+.napec-field-full{grid-column:1/-1}
+.napec-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.napec-actions button{margin:0;font-size:14px;padding:9px 14px;cursor:pointer}
+.napec-btn{background:#00529c;color:#fff;border:1px solid #00529c;border-radius:7px;font-weight:700}
+.napec-btn-light{background:#fff;color:#00529c}
+.napec-add-need{font-size:11px!important;padding:7px 9px!important;white-space:normal}
+#napecFormMessage{position:sticky;top:8px;z-index:20;margin:8px 0;padding:11px 14px;border-radius:8px;font-size:14px;font-weight:600;box-shadow:0 3px 12px rgba(0,0,0,.12)}
+#napecFormMessage:empty{display:none}
+.napec-message.info{background:#fff4d6;color:#714b00;border:1px solid #f2cf70}
+.napec-message.success{background:#e5f7eb;color:#176334;border:1px solid #9ed7ae}
+.napec-message.error{background:#fde8e8;color:#922b2b;border:1px solid #e7aaaa}
+.napec-table-wrap{overflow:auto;background:#fff;border-radius:10px;border:1px solid #dce5ef}
+.napec-table{width:100%;border-collapse:collapse;color:#243b53;font-size:13px;text-align:left}
+.napec-table th{background:#eaf1f8;color:#00529c;position:sticky;top:0}
+.napec-table th,.napec-table td{padding:9px 10px;border-bottom:1px solid #e5ebf1;vertical-align:top}
+.napec-company-row td{background:#dceaf7;color:#004783;font-weight:800;font-size:14px;padding:10px}
+.napec-contact-highlight{outline:3px solid #F68E38!important;background:#fff4e8!important}
+@media(max-width:800px){.napec-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#napecContacts{margin:18px 8px;padding:14px}.napec-form-grid{grid-template-columns:1fr}.napec-field-full{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -127,7 +158,7 @@ card-face { border: 4px solid white; border-radius: 10px; cursor: pointer; trans
   <!-- Profil marketing -->
   <div class="profil-container">
     <a href="#contact" class="photo-link">
-      <img src="./photos/Fedoua_Gauche.jpg" alt="Chargée marketing" class="photo-marketing">
+      <img src="./photos/Fedoua_droite.jpg" alt="Chargée marketing" class="photo-marketing">
       <div class="hover-text">Contactez-moi</div>
     </a>
     <div class="titre-poste">Chargée Marketing</div>
@@ -230,7 +261,7 @@ card-face { border: 4px solid white; border-radius: 10px; cursor: pointer; trans
 
 /* ===== Galerie (grid) ===== */
 .gallery { display:none; margin:12px auto; max-width:1100px; position:relative; }
-.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:12px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; }
 .item { background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,0.06); position:relative; display:flex; flex-direction:column; min-height:120px; }
 .item img { width:100%; height:120px; object-fit:cover; display:block; }
 .checkbox-like { position:absolute; top:8px; right:8px; background:rgba(255,255,255,0.95); padding:4px 6px; border-radius:6px; font-size:0.85rem; z-index:3; display:flex; gap:6px; align-items:center; }
@@ -243,36 +274,445 @@ card-face { border: 4px solid white; border-radius: 10px; cursor: pointer; trans
 
   <div class="controls-row">
     <div class="left-controls">
-      <button class="btn" id="btnPhotos">Dîner</button>
       <button class="btn" id="btnSalon">Salon</button>
       <button class="btn secondary small" id="downloadSelected" style="display:none">Télécharger la sélection (ZIP)</button>
     </div>
-    <div class="info">Sélectionne les photos (coche) puis clique sur <strong>Télécharger la sélection (ZIP)</strong>.</div>
+    <div class="info">Sélectionne les photos du salon puis clique sur <strong>Télécharger la sélection (ZIP)</strong>.</div>
   </div>
-
-  <div class="warning-box" id="warningBox" aria-live="polite">⚠️ Diffusion réservée aux photos du dîner sans clients ⚠️ </div>
 
   <div class="gallery" id="photos" aria-live="polite" aria-atomic="true">
     <div class="grid" id="gridPhotos"></div>
   </div> </div>
+
+<!-- ===== LISTE DES CONTACTS NAPEC ===== -->
+<style>
+.napec-contacts{max-width:1200px;margin:28px auto;padding:24px;background:#f6f8fb;color:#18344d;border-radius:16px;text-align:left;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.napec-contacts h2,.napec-contacts h3{color:#00529c;margin-top:0}
+.napec-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.napec-contacts label{display:block;font-weight:650;font-size:14px;color:#24465f;margin-bottom:6px}
+.napec-contacts input,.napec-contacts select,.napec-contacts textarea{box-sizing:border-box;width:100%;padding:11px 12px;border:1px solid #cbd7e2;border-radius:8px;background:white;color:#17324a;font:inherit;margin:0}
+.napec-contacts textarea{min-height:115px;resize:vertical}
+.napec-field-full{grid-column:1/-1}
+.napec-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.napec-btn{border:0;border-radius:8px;padding:11px 16px;background:#00529c;color:#fff;font-weight:700;cursor:pointer}
+.napec-btn:hover{background:#f68e38}
+.napec-btn-light{background:#e7eef6;color:#00529c}
+.napec-message{display:none;padding:12px;border-radius:8px;margin:12px 0;font-weight:650}
+.napec-message.info{display:block;background:#fff4d6;color:#805b00}
+.napec-message.success{display:block;background:#e4f7ec;color:#17663b}
+.napec-table-wrap{overflow-x:auto}
+.napec-table{width:100%;border-collapse:collapse;background:#fff;color:#18344d;font-size:14px}
+.napec-table th,.napec-table td{padding:10px;border-bottom:1px solid #e2e9f0;text-align:left;vertical-align:top}
+.napec-table th{background:#eaf1f8;color:#00529c}
+.napec-empty{padding:18px;background:#fff;border-radius:8px;color:#647789}
+.napec-contact-highlight{outline:3px solid #F68E38!important;background:#fff4e8!important;transition:background .2s}
+.napec-modal[hidden]{display:none!important}
+.napec-modal{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,27,48,.58);backdrop-filter:blur(5px)}
+.napec-modal-card{width:min(100%,560px);background:#fff;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.28);overflow:hidden;animation:napecModalIn .2s ease-out}
+@keyframes napecModalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.napec-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px;background:linear-gradient(135deg,#00529c,#0879bd);color:#fff}
+.napec-modal-head h3{margin:0 0 5px;color:#fff!important;font-size:20px}
+.napec-modal-head p{margin:0;color:#eaf5ff;font-size:13px}
+.napec-modal-close{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:1;cursor:pointer;margin:0;flex:0 0 auto}
+.napec-modal-body{padding:24px}
+.napec-modal-person{padding:12px 14px;margin-bottom:18px;border-radius:10px;background:#f0f6fc;color:#24465f;font-size:14px}
+.napec-modal-body label{display:block;margin:0 0 7px;color:#24465f;font-size:13px;font-weight:700}
+.napec-modal-body select,.napec-modal-body textarea{box-sizing:border-box;width:100%;margin:0 0 17px;padding:12px 13px;border:1px solid #cbd7e2;border-radius:9px;background:#fff;color:#17324a;font:14px "Segoe UI",sans-serif}
+.napec-modal-body textarea{min-height:125px;resize:vertical}
+.napec-modal-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:4px}
+.napec-modal-actions button{margin:0;padding:10px 17px;font-size:14px}
+.napec-subrow td{background:#fff}
+.napec-contact-main{background:#f8fbfe!important}
+.napec-contact-main strong{color:#173d5d}
+.napec-partner-cell{font-weight:700;color:#00529c}
+.napec-add-need{white-space:nowrap}
+.napec-delete-contact{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0 0 0 7px;padding:0;border:1px solid #f0caca;border-radius:9px;background:#fff5f5;color:#c62828;cursor:pointer;vertical-align:middle;transition:background .18s,transform .18s,box-shadow .18s}
+.napec-delete-contact:hover{background:#ffe4e4;transform:translateY(-1px);box-shadow:0 4px 10px rgba(198,40,40,.12)}
+.napec-delete-contact svg{width:17px;height:17px;display:block}
+.napec-action-buttons{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
+.napec-stcco-person{display:inline-block;margin-top:4px;padding:3px 8px;border-radius:6px;background:#fff1e5;color:#a34d0b;font-size:11px;font-weight:800;white-space:nowrap}
+
+@media(max-width:700px){.napec-modal{padding:10px}.napec-modal-body{padding:18px}.napec-modal-head{padding:18px}.napec-modal-actions{flex-direction:column-reverse}.napec-modal-actions button{width:100%}}
+@media(max-width:700px){.napec-form-grid{grid-template-columns:1fr}.napec-field-full{grid-column:auto}}
+</style>
+<style id="napec-modern-design">
+/* Modernisation visuelle du module NAPEC — structure et fonctionnalités conservées */
+#napecContacts{
+  --napec-blue:#00529c;--napec-blue-dark:#07345b;--napec-orange:#f68e38;
+  max-width:1320px;margin:38px auto;padding:clamp(20px,3vw,34px);
+  background:linear-gradient(145deg,#ffffff 0%,#f7faff 100%);color:#20364b;
+  border:1px solid rgba(255,255,255,.7);border-radius:22px;text-align:left;
+  box-shadow:0 24px 70px rgba(3,31,58,.20);position:relative;overflow:hidden;
+}
+#napecContacts:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--napec-blue),#2b8dcc,var(--napec-orange));}
+#napecContacts h2{font-size:clamp(23px,2.5vw,30px);line-height:1.2;letter-spacing:-.6px;color:var(--napec-blue-dark);margin:0 0 9px;font-weight:800;}
+#napecContacts>p:first-of-type{font-size:14px;line-height:1.65;color:#667b90;margin:0 0 23px;max-width:780px;}
+#napecContacts h3{font-size:18px;font-weight:800;color:var(--napec-blue-dark);margin:27px 0 13px;display:flex;align-items:center;gap:9px;}
+#napecContacts h3 span{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:25px;padding:0 8px;border-radius:20px;background:#e8f2fc;color:var(--napec-blue);font-size:12px;}
+#napecContacts .napec-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0 16px;}
+#napecContacts .napec-actions button,#napecContacts .napec-modal-actions button{
+  min-height:42px;padding:10px 17px;border-radius:10px;border:1px solid transparent;
+  font-size:13px;font-weight:750;letter-spacing:.1px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+}
+#napecContacts .napec-btn{background:linear-gradient(135deg,#0868b5,#00529c);color:#fff;box-shadow:0 5px 13px rgba(0,82,156,.16);}
+#napecContacts .napec-btn:hover{background:linear-gradient(135deg,#f68e38,#e87520);transform:translateY(-1px);box-shadow:0 8px 18px rgba(246,142,56,.22);}
+#napecContacts .napec-btn-light{background:#fff;color:#285675;border-color:#d8e4ef;box-shadow:0 2px 7px rgba(22,54,82,.04);}
+#napecContacts .napec-btn-light:hover{background:#f0f6fc;border-color:#9dbbd5;color:var(--napec-blue);transform:translateY(-1px);}
+#napecContacts button:focus-visible,#napecContacts input:focus-visible,#napecContacts select:focus-visible,#napecContacts textarea:focus-visible{outline:3px solid rgba(246,142,56,.28);outline-offset:2px;}
+#napecContactForm{margin:18px 0 24px;padding:22px;background:#fff;border:1px solid #e0eaf3;border-radius:16px;box-shadow:0 8px 24px rgba(22,54,82,.06);}
+#napecContacts .napec-form-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 18px;}
+#napecContacts .napec-form-grid label,#napecContacts .napec-modal-body label{font-size:12px;font-weight:750;letter-spacing:.2px;color:#425d75;margin:0 0 7px;}
+#napecContacts .napec-form-grid input,#napecContacts .napec-form-grid select,#napecContacts .napec-form-grid textarea{
+  min-height:43px;padding:11px 13px;border:1px solid #d7e2ec;border-radius:9px;background:#fbfdff;color:#193b57;font-size:13px;transition:border-color .18s,box-shadow .18s,background .18s;
+}
+#napecContacts .napec-form-grid textarea{min-height:105px;line-height:1.5;}
+#napecContacts .napec-form-grid input:focus,#napecContacts .napec-form-grid select:focus,#napecContacts .napec-form-grid textarea:focus{border-color:#5b9dcc;background:#fff;box-shadow:0 0 0 3px rgba(0,82,156,.09);outline:none;}
+#napecFormMessage{border-radius:11px;padding:12px 15px;font-size:13px;box-shadow:none;}
+#napecContacts .napec-table-wrap{border:1px solid #dfe8f0;border-radius:15px;background:#fff;overflow:auto;box-shadow:0 7px 22px rgba(22,54,82,.045);}
+#napecContacts .napec-table{width:100%;min-width:920px;border-collapse:separate;border-spacing:0;font-size:12.5px;line-height:1.5;color:#334c62;}
+#napecContacts .napec-table th{position:sticky;top:0;z-index:2;padding:14px 13px;background:#edf4fa;color:#174e7a;text-transform:uppercase;letter-spacing:.45px;font-size:10.5px;font-weight:800;border-bottom:1px solid #dce7f0;white-space:nowrap;}
+#napecContacts .napec-table td{padding:13px;border-bottom:1px solid #edf1f5;vertical-align:top;background:#fff;}
+#napecContacts .napec-table tbody tr:last-child td{border-bottom:0;}
+#napecContacts .napec-table tbody tr:hover td{background:#f8fbfe;}
+#napecContacts .napec-company-row td{padding:11px 14px;background:linear-gradient(90deg,#e8f2fb,#f4f8fc);color:#15517f;font-size:13px;font-weight:800;border-bottom:1px solid #dbe8f2;}
+#napecContacts .napec-contact-main{background:#fbfdff!important;}
+#napecContacts .napec-contact-main strong{color:#173f60;font-size:13px;}
+#napecContacts .napec-partner-cell{color:#075d9e;font-weight:800;}
+#napecContacts .napec-add-need{padding:7px 10px!important;min-height:32px!important;font-size:11px!important;border-radius:8px!important;white-space:nowrap;}
+#napecContacts .napec-empty{padding:30px 18px;text-align:center;background:#fbfdff;color:#73879a;border:1px dashed #cbd9e6;border-radius:12px;font-size:13px;}
+#napecContacts>p:last-of-type{margin:14px 2px 0!important;color:#8a9bab!important;font-size:11px!important;}
+/* Fenêtre d'ajout de besoin */
+#napecContacts .napec-modal{background:rgba(5,24,43,.62);backdrop-filter:blur(7px);padding:18px;}
+#napecContacts .napec-modal-card{width:min(100%,590px);border:1px solid rgba(255,255,255,.65);border-radius:20px;box-shadow:0 28px 90px rgba(0,0,0,.30);}
+#napecContacts .napec-modal-head{padding:23px 26px;background:linear-gradient(125deg,#063b68,#0874b8);}
+#napecContacts .napec-modal-head h3{font-size:20px;color:#fff;margin:0 0 5px;}
+#napecContacts .napec-modal-head p{font-size:12px;color:#d8eafa;}
+#napecContacts .napec-modal-body{padding:25px 26px 27px;}
+#napecContacts .napec-modal-person{padding:13px 15px;margin:0 0 21px;border:1px solid #dceaf5;border-radius:11px;background:#f2f7fc;color:#31536e;font-size:13px;}
+#napecContacts .napec-modal-body select,#napecContacts .napec-modal-body textarea{padding:12px 13px;border:1px solid #d7e2ec;border-radius:9px;background:#fbfdff;font-size:13px;}
+#napecContacts .napec-modal-body textarea{min-height:120px;line-height:1.5;}
+#napecContacts .napec-modal-actions{margin-top:6px;}
+#napecContacts .napec-modal-close{margin:0;width:35px;height:35px;display:grid;place-items:center;}
+#napecContacts .napec-contact-highlight{outline:3px solid var(--napec-orange)!important;background:#fff6ed!important;}
+@media(max-width:900px){#napecContacts .napec-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){#napecContacts{margin:18px 10px;padding:22px 15px;border-radius:16px;}#napecContacts .napec-form-grid{grid-template-columns:1fr;gap:13px;}#napecContacts .napec-field-full{grid-column:auto;}#napecContacts .napec-actions{gap:8px;}#napecContacts .napec-actions button{flex:1 1 100%;}#napecContactForm{padding:16px;}#napecContacts .napec-modal-body{padding:19px;}#napecContacts .napec-modal-head{padding:19px;}#napecContacts .napec-modal-actions{flex-direction:column-reverse;}#napecContacts .napec-modal-actions button{width:100%;}}
+@media(prefers-reduced-motion:reduce){#napecContacts *{transition:none!important;scroll-behavior:auto!important;}}
+</style>
+
+<section class="napec-contacts" id="napecContacts">
+  <h2>📇 Liste des contacts NAPEC</h2>
+  <p>Enregistre les contacts rencontrés au NAPEC, leurs coordonnées, l'apporteur d'affaires et leur besoin.</p>
+
+  <div class="napec-actions">
+    <button type="button" class="napec-btn" id="showContactForm">＋ Ajouter une fiche contact</button>
+    <button type="button" class="napec-btn napec-btn-light" id="exportNapecPDF">Exporter en PDF</button>
+    <button type="button" class="napec-btn napec-btn-light" id="exportNapecExcel">Exporter en Excel</button>
+  </div>
+    <div id="napecFormMessage" class="napec-message" role="status" aria-live="polite"></div>
+  <form id="napecContactForm" hidden>
+    <div class="napec-form-grid">
+      <div><label for="napecFirstName">Prénom *</label><input id="napecFirstName" required autocomplete="given-name"></div>
+      <div><label for="napecLastName">Nom *</label><input id="napecLastName" required autocomplete="family-name"></div>
+      <div><label for="napecCompany">Entreprise *</label><input id="napecCompany" list="napecCompanyHistory" required autocomplete="organization" placeholder="Saisir ou choisir une entreprise"><datalist id="napecCompanyHistory"></datalist></div>
+      <div><label for="napecPosition">Poste</label><input id="napecPosition"></div>
+      <div><label for="napecPhone">Numéro de téléphone</label><input id="napecPhone" type="tel"></div>
+      <div><label for="napecEmail">Adresse e-mail</label><input id="napecEmail" type="email"></div>
+      <div class="napec-field-full"><label for="napecAddress">Adresse de l’entreprise</label><input id="napecAddress"></div>
+      <div><label for="napecPartner">Apporteur d'affaires *</label>
+        <select id="napecPartner" required>
+          <option value="">Sélectionner un partenaire</option>
+          <option>STCCO</option><option>Leser</option><option>Krohne</option><option>Protego</option>
+          <option>Samson</option><option>Alfa Laval</option><option>Berthold</option><option>Georgin</option><option>SMAR</option>
+        </select>
+      </div>
+      <div id="napecStccoPersonWrap" hidden>
+        <label for="napecStccoPerson">Personne STCCO *</label>
+        <select id="napecStccoPerson">
+          <option value="">Sélectionner une personne</option>
+          <option>Fedoua</option><option>Tinhinane</option><option>Rabea</option><option>Nadia</option>
+          <option>Faouzia</option><option>Bellatreche</option><option>Mostefaoui</option>
+        </select>
+      </div>
+      <div class="napec-field-full"><label for="napecNeed">Besoin du client *</label><textarea id="napecNeed" required placeholder="Décrire le besoin, le projet, l’application, les quantités ou les prochaines actions…"></textarea></div>
+    </div>
+    <div class="napec-actions">
+      <button type="submit" class="napec-btn">Enregistrer le contact</button>
+      <button type="button" class="napec-btn napec-btn-light" id="cancelContactForm">Annuler</button>
+    </div>
+  </form>
+  <h3>Contacts enregistrés <span id="napecContactCount">(0)</span></h3>
+  <div id="napecContactList" class="napec-table-wrap"><div class="napec-empty">Aucun contact enregistré pour le moment.</div></div>
+  <p style="font-size:12px;color:#647789">Base de contacts partagée via Supabase.</p>
+  <div class="napec-modal" id="napecNeedModal" hidden role="dialog" aria-modal="true" aria-labelledby="napecNeedModalTitle">
+    <div class="napec-modal-card">
+      <div class="napec-modal-head">
+        <div><h3 id="napecNeedModalTitle">Ajouter un besoin</h3><p>Associer un nouveau partenaire au même contact</p></div>
+        <button type="button" class="napec-modal-close" id="napecNeedModalClose" aria-label="Fermer">×</button>
+      </div>
+      <div class="napec-modal-body">
+        <div class="napec-modal-person" id="napecNeedContactName"></div>
+        <label for="napecNeedPartnerSelect">Apporteur d'affaires</label>
+        <select id="napecNeedPartnerSelect" required>
+          <option value="">Sélectionner un partenaire</option>
+          <option>STCCO</option><option>Leser</option><option>Krohne</option><option>Protego</option>
+          <option>Samson</option><option>Alfa Laval</option><option>Berthold</option><option>Georgin</option><option>SMAR</option>
+        </select>
+        <div id="napecNeedStccoPersonWrap" hidden>
+          <label for="napecNeedStccoPerson">Personne STCCO *</label>
+          <select id="napecNeedStccoPerson">
+            <option value="">Sélectionner une personne</option>
+            <option>Fedoua</option><option>Tinhinane</option><option>Rabea</option><option>Nadia</option>
+            <option>Faouzia</option><option>Bellatreche</option><option>Mostefaoui</option>
+          </select>
+        </div>
+        <label for="napecNeedDescription">Nouveau besoin du client</label>
+        <textarea id="napecNeedDescription" placeholder="Décrire le besoin, le projet, l’application, les quantités ou les prochaines actions…"></textarea>
+        <div class="napec-modal-actions">
+          <button type="button" class="napec-btn napec-btn-light" id="napecNeedCancel">Annuler</button>
+          <button type="button" class="napec-btn" id="napecNeedSave">＋ Ajouter le besoin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(function(){
+  const STORAGE_KEY='stcco_napec_contacts_v1';
+  const SUPABASE_URL='https://qdaqkvmdzrdvdwuffusj.supabase.co';
+  const SUPABASE_ANON_KEY='sb_publishable_TqZvRdlgdKrFgrlP9x2jLw_1QcsJVho';
+  const form=document.getElementById('napecContactForm'),message=document.getElementById('napecFormMessage');
+  const list=document.getElementById('napecContactList'),count=document.getElementById('napecContactCount');
+  const companyHistory=document.getElementById('napecCompanyHistory');
+  const fields=['napecFirstName','napecLastName','napecCompany','napecPosition','napecPhone','napecEmail','napecAddress','napecPartner','napecStccoPerson','napecNeed'];
+  const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('COLLER_')&&SUPABASE_ANON_KEY.trim().length>20&&!SUPABASE_ANON_KEY.includes('COLLER_')&&!!window.supabase;
+  const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+  let contacts=[];
+  try{contacts=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}catch(e){contacts=[];}
+  function norm(v){return String(v||'').trim().toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function showMessage(t,type){message.textContent=t;message.className='napec-message '+type;}
+  function showContactExistsMessage(t,type,id){
+    message.innerHTML=esc(t)+' <a href="#napec-contact-'+esc(id)+'" style="font-weight:800;white-space:nowrap">➜ Voir le contact</a>';
+    message.className='napec-message '+type;
+    message.querySelector('a').addEventListener('click',e=>{e.preventDefault();const el=document.getElementById('napec-contact-'+CSS.escape(String(id)));if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('napec-contact-highlight');setTimeout(()=>el.classList.remove('napec-contact-highlight'),2200);}});
+  }
+  function fromDb(r){return{id:r.id,firstName:r.first_name,lastName:r.last_name,company:r.company,position:r.position,phone:r.phone,email:r.email,address:r.address,partner:r.partner,stccoPerson:r.stcco_person||'',need:r.need,date:r.created_at?new Date(r.created_at).toLocaleDateString('fr-FR'):(r.date||'')};}
+  function toDb(c){return{first_name:c.firstName,last_name:c.lastName,company:c.company,position:c.position,phone:c.phone,email:c.email,address:c.address,partner:c.partner,stcco_person:c.stccoPerson||null,need:c.need};}
+  function persistLocal(){localStorage.setItem(STORAGE_KEY,JSON.stringify(contacts));}
+  async function loadContacts(){
+    if(db){const {data,error}=await db.from('napec_contacts').select('*').order('company',{ascending:true}).order('last_name',{ascending:true});if(error)throw error;contacts=(data||[]).map(fromDb);}
+    render();
+  }
+  async function saveContact(c){
+    if(db){const {data,error}=await db.from('napec_contacts').insert(toDb(c)).select().single();if(error)throw error;contacts.push(fromDb(data));}
+    else{c.id='local-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);contacts.push(c);persistLocal();}
+  }
+  function updateCompanySuggestions(){
+    const names=[...new Map(contacts.map(c=>[norm(c.company),String(c.company||'').trim()])).values()].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr'));
+    companyHistory.innerHTML=names.map(n=>'<option value="'+esc(n)+'"></option>').join('');
+  }
+  let activeNeedContactId=null;
+  const needModal=document.getElementById('napecNeedModal');
+  const needPartnerSelect=document.getElementById('napecNeedPartnerSelect');
+  const needDescription=document.getElementById('napecNeedDescription');
+  const partnerSelect=document.getElementById('napecPartner');
+  const stccoPersonWrap=document.getElementById('napecStccoPersonWrap');
+  const stccoPersonSelect=document.getElementById('napecStccoPerson');
+  const needStccoPersonWrap=document.getElementById('napecNeedStccoPersonWrap');
+  const needStccoPersonSelect=document.getElementById('napecNeedStccoPerson');
+  function toggleStccoPerson(partnerSelectEl,wrap,personSelect){
+    const isStcco=norm(partnerSelectEl.value)==='stcco';
+    wrap.hidden=!isStcco;
+    personSelect.required=isStcco;
+    if(!isStcco)personSelect.value='';
+  }
+  partnerSelect.addEventListener('change',()=>toggleStccoPerson(partnerSelect,stccoPersonWrap,stccoPersonSelect));
+  needPartnerSelect.addEventListener('change',()=>toggleStccoPerson(needPartnerSelect,needStccoPersonWrap,needStccoPersonSelect));
+  function closeNeedModal(){
+    needModal.hidden=true;activeNeedContactId=null;needPartnerSelect.value='';needStccoPersonSelect.value='';toggleStccoPerson(needPartnerSelect,needStccoPersonWrap,needStccoPersonSelect);needDescription.value='';
+  }
+  function openNeedModal(contactId){
+    const c=contacts.find(x=>String(x.id)===String(contactId));if(!c)return;
+    activeNeedContactId=contactId;
+    document.getElementById('napecNeedContactName').textContent='Contact : '+c.firstName+' '+c.lastName+' — '+c.company;
+    needPartnerSelect.value='';needStccoPersonSelect.value='';toggleStccoPerson(needPartnerSelect,needStccoPersonWrap,needStccoPersonSelect);needDescription.value='';needModal.hidden=false;
+    setTimeout(()=>needPartnerSelect.focus(),50);
+  }
+  async function savePartnerNeedFromModal(){
+    const c=contacts.find(x=>String(x.id)===String(activeNeedContactId));if(!c)return;
+    const partner=needPartnerSelect.value.trim(),stccoPerson=needStccoPersonSelect.value.trim(),need=needDescription.value.trim();
+    if(!partner){needPartnerSelect.focus();showMessage('Sélectionne un partenaire.','info');return;}
+    if(norm(partner)==='stcco'&&!stccoPerson){needStccoPersonSelect.focus();showMessage('Sélectionne la personne STCCO.','info');return;}
+    if(!need){needDescription.focus();showMessage('Décris le besoin du client.','info');return;}
+    const duplicate=contacts.find(x=>norm(x.firstName)===norm(c.firstName)&&norm(x.lastName)===norm(c.lastName)&&norm(x.company)===norm(c.company)&&norm(x.partner)===norm(partner)&&norm(x.stccoPerson)===norm(stccoPerson)&&norm(x.need)===norm(need));
+    if(duplicate){closeNeedModal();showContactExistsMessage('Ce partenaire et ce besoin sont déjà enregistrés pour ce contact.','info',duplicate.id);return;}
+    try{
+      await saveContact({...c,id:undefined,partner,stccoPerson,need,date:new Date().toLocaleDateString('fr-FR')});
+      closeNeedModal();render();showMessage('Nouveau besoin ajouté au même contact.','success');
+    }catch(err){showMessage('Erreur Supabase : '+err.message,'error');}
+  }
+  function clientGroupKey(c){
+    return [norm(c.company),norm(c.firstName),norm(c.lastName),norm(c.email||c.phone)].join('|');
+  }
+  async function deleteContactGroup(contactId){
+    const selected=contacts.find(x=>String(x.id)===String(contactId));
+    if(!selected)return;
+    const key=clientGroupKey(selected);
+    const group=contacts.filter(x=>clientGroupKey(x)===key);
+    const ids=group.map(x=>x.id).filter(Boolean);
+    const label=(selected.firstName+' '+selected.lastName+' — '+selected.company).trim();
+    const detail=group.length>1?' et ses '+group.length+' besoins/partenaires associés':' et son besoin associé';
+    if(!window.confirm('Supprimer définitivement le contact « '+label+' »'+detail+' ?'))return;
+    try{
+      if(db){
+        if(!ids.length)throw new Error('Aucun identifiant de contact trouvé.');
+        // Demande les identifiants réellement supprimés : Supabase peut ne renvoyer
+        // aucune erreur lorsqu’une règle RLS bloque simplement la suppression.
+        const {data:deletedRows,error}=await db.from('napec_contacts').delete().in('id',ids).select('id');
+        if(error)throw error;
+        const deletedIds=new Set((deletedRows||[]).map(r=>String(r.id)));
+        if(deletedIds.size!==ids.length){
+          throw new Error('Supabase n’a supprimé aucune ligne ou seulement une partie des lignes. Vérifie la politique RLS DELETE de la table napec_contacts.');
+        }
+      }
+      contacts=contacts.filter(x=>clientGroupKey(x)!==key);
+      if(!db)persistLocal();
+      render();
+      showMessage('Contact et besoins associés supprimés.','success');
+    }catch(err){
+      console.error('Erreur suppression contact STCCO:',err);
+      showMessage('Suppression impossible : '+(err.message||'erreur inconnue'),'error');
+    }
+  }
+  function render(){
+    const uniqueClientKeys=new Set(contacts.map(clientGroupKey));
+    count.textContent='('+uniqueClientKeys.size+')';updateCompanySuggestions();
+    if(!contacts.length){list.innerHTML='<div class="napec-empty">Aucun contact enregistré pour le moment.</div>';return;}
+    const sorted=[...contacts].sort((a,b)=>a.company.localeCompare(b.company,'fr',{sensitivity:'base'})||a.lastName.localeCompare(b.lastName,'fr',{sensitivity:'base'})||a.firstName.localeCompare(b.firstName,'fr',{sensitivity:'base'}));
+    const groups=[];
+    sorted.forEach(c=>{
+      const key=clientGroupKey(c);
+      let g=groups.find(x=>x.key===key);
+      if(!g){g={key,items:[]};groups.push(g);}
+      g.items.push(c);
+    });
+    let current='',rows='';
+    groups.forEach(g=>{
+      const first=g.items[0],companyKey=norm(first.company);
+      if(companyKey!==current){current=companyKey;rows+='<tr class="napec-company-row"><td colspan="8">🏢 '+esc(first.company)+'</td></tr>';}
+      const span=g.items.length;
+      g.items.forEach((c,i)=>{
+        rows+='<tr class="napec-subrow" id="napec-contact-'+esc(c.id)+'">';
+        if(i===0){
+          rows+='<td class="napec-contact-main" rowspan="'+span+'"><strong>'+esc(first.firstName)+' '+esc(first.lastName)+'</strong></td>';
+          rows+='<td class="napec-contact-main" rowspan="'+span+'">'+esc(first.position)+'</td>';
+          rows+='<td class="napec-contact-main" rowspan="'+span+'">'+esc(first.phone)+'<br><a href="mailto:'+esc(first.email)+'">'+esc(first.email)+'</a><br>'+esc(first.address)+'</td>';
+        }
+        rows+='<td class="napec-partner-cell">'+esc(c.partner)+'</td><td>'+(norm(c.partner)==='stcco'&&c.stccoPerson?'<span class="napec-stcco-person">'+esc(c.stccoPerson)+'</span>':'—')+'</td><td style="white-space:pre-wrap">'+esc(c.need)+'</td><td>'+esc(c.date)+'</td>';
+        if(i===0){
+          rows+='<td rowspan="'+span+'" style="vertical-align:middle"><div class="napec-action-buttons"><button type="button" class="napec-btn napec-add-need" data-id="'+esc(first.id)+'">＋ Ajouter besoin / partenaire</button><button type="button" class="napec-delete-contact" data-id="'+esc(first.id)+'" title="Supprimer ce contact et ses besoins associés" aria-label="Supprimer ce contact et ses besoins associés"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button></div></td>';
+        }
+        rows+='</tr>';
+      });
+    });
+    list.innerHTML='<table class="napec-table"><thead><tr><th>Contact</th><th>Poste</th><th>Coordonnées</th><th>Partenaire</th><th>Personne STCCO</th><th>Besoin</th><th>Date</th><th>Action</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    list.querySelectorAll('.napec-add-need').forEach(btn=>btn.addEventListener('click',()=>openNeedModal(btn.dataset.id)));
+    list.querySelectorAll('.napec-delete-contact').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();deleteContactGroup(btn.dataset.id);}));
+  }
+
+  function checkDuplicateWhileTyping(){
+    const f=document.getElementById('napecFirstName').value.trim(),l=document.getElementById('napecLastName').value.trim();
+    if(!f||!l){message.className='napec-message';message.textContent='';return;}
+    const found=contacts.find(c=>norm(c.firstName)===norm(f)&&norm(c.lastName)===norm(l));
+    if(found)showContactExistsMessage('Attention : ce contact existe déjà. Tu peux ajouter un nouveau partenaire ou besoin depuis sa fiche.','info',found.id);
+    else{message.className='napec-message';message.textContent='';}
+  }
+  document.getElementById('napecFirstName').addEventListener('input',checkDuplicateWhileTyping);
+  document.getElementById('napecLastName').addEventListener('input',checkDuplicateWhileTyping);
+  document.getElementById('showContactForm').addEventListener('click',()=>{form.hidden=!form.hidden;if(!form.hidden)form.scrollIntoView({behavior:'smooth',block:'start'});});
+  document.getElementById('cancelContactForm').addEventListener('click',()=>{form.reset();toggleStccoPerson(partnerSelect,stccoPersonWrap,stccoPersonSelect);form.hidden=true;message.className='napec-message';message.textContent='';});
+  document.getElementById('napecNeedModalClose').addEventListener('click',closeNeedModal);
+  document.getElementById('napecNeedCancel').addEventListener('click',closeNeedModal);
+  document.getElementById('napecNeedSave').addEventListener('click',savePartnerNeedFromModal);
+  needModal.addEventListener('click',e=>{if(e.target===needModal)closeNeedModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!needModal.hidden)closeNeedModal();});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();const v={};fields.forEach(id=>v[id]=document.getElementById(id).value.trim());
+    const c={firstName:v.napecFirstName,lastName:v.napecLastName,company:v.napecCompany,position:v.napecPosition,phone:v.napecPhone,email:v.napecEmail,address:v.napecAddress,partner:v.napecPartner,stccoPerson:v.napecStccoPerson,need:v.napecNeed,date:new Date().toLocaleDateString('fr-FR')};
+    const sameName=contacts.filter(x=>norm(x.firstName)===norm(c.firstName)&&norm(x.lastName)===norm(c.lastName));
+    if(norm(c.partner)==='stcco'&&!c.stccoPerson){stccoPersonSelect.focus();showMessage('Sélectionne la personne STCCO.','info');return;}
+    const same= sameName.find(x=>norm(x.partner)===norm(c.partner)&&norm(x.stccoPerson)===norm(c.stccoPerson)&&norm(x.need)===norm(c.need));
+    if(same){showContactExistsMessage('Ce contact a déjà ce partenaire et ce besoin.','info',same.id);return;}
+    try{await saveContact(c);render();form.reset();toggleStccoPerson(partnerSelect,stccoPersonWrap,stccoPersonSelect);if(sameName.length)showContactExistsMessage('Contact déjà connu : nouveau partenaire/besoin ajouté.','info',sameName[0].id);else showMessage('Contact enregistré avec succès.','success');}
+    catch(err){showMessage('Erreur d’enregistrement : '+err.message,'error');}
+  });
+  const napecExportColumns=[
+    {header:'Prénom',key:'firstName'},{header:'Nom',key:'lastName'},
+    {header:'Entreprise',key:'company'},{header:'Poste',key:'position'},
+    {header:'Téléphone',key:'phone'},{header:'E-mail',key:'email'},
+    {header:'Adresse',key:'address'},{header:'Partenaire',key:'partner'},{header:'Personne STCCO',key:'stccoPerson'},
+    {header:'Besoin',key:'need'},{header:'Date',key:'date'}
+  ];
+  function getNapecExportRows(){
+    return contacts.map(c=>napecExportColumns.reduce((row,col)=>{
+      row[col.header]=c[col.key]??'';return row;
+    },{}));
+  }
+  document.getElementById('exportNapecPDF').addEventListener('click',()=>{
+    if(!contacts.length){alert('Aucun contact à exporter.');return;}
+    if(!window.jspdf||!window.jspdf.jsPDF){alert('Le module PDF n’est pas chargé. Vérifie ta connexion Internet puis réessaie.');return;}
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    doc.setFont('helvetica','bold');doc.setFontSize(16);
+    doc.text('Liste des contacts NAPEC',14,15);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);
+    doc.text('STCCO - Export du '+new Date().toLocaleDateString('fr-FR'),14,21);
+    doc.autoTable({
+      startY:27,
+      head:[napecExportColumns.map(c=>c.header)],
+      body:contacts.map(c=>napecExportColumns.map(col=>String(c[col.key]??''))),
+      theme:'grid',
+      styles:{font:'helvetica',fontSize:7,cellPadding:2,overflow:'linebreak',valign:'middle'},
+      headStyles:{fillColor:[0,82,156],textColor:255,fontStyle:'bold'},
+      alternateRowStyles:{fillColor:[242,247,252]},
+      columnStyles:{6:{cellWidth:35},8:{cellWidth:48}},
+      margin:{left:10,right:10},
+      didDrawPage:()=>{doc.setFontSize(8);doc.text('Page '+doc.internal.getNumberOfPages(),doc.internal.pageSize.getWidth()-22,doc.internal.pageSize.getHeight()-7);}
+    });
+    doc.save('contacts_NAPEC.pdf');
+  });
+  document.getElementById('exportNapecExcel').addEventListener('click',()=>{
+    if(!contacts.length){alert('Aucun contact à exporter.');return;}
+    if(!window.XLSX){alert('Le module Excel n’est pas chargé. Vérifie ta connexion Internet puis réessaie.');return;}
+    const rows=getNapecExportRows();
+    const worksheet=XLSX.utils.json_to_sheet(rows,{header:napecExportColumns.map(c=>c.header)});
+    worksheet['!cols']=[{wch:16},{wch:18},{wch:24},{wch:22},{wch:18},{wch:30},{wch:34},{wch:18},{wch:42},{wch:14}];
+    const workbook=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook,worksheet,'Contacts NAPEC');
+    XLSX.writeFile(workbook,'contacts_NAPEC.xlsx');
+  });
+  if(db){loadContacts().catch(err=>showMessage('Impossible de charger Supabase : '+err.message,'error'));}
+  else{render();showMessage('Supabase n’est pas encore configuré : les données restent locales à ce navigateur.','info');}
+})();
+</script>
+
 <!-- Séparateur visuel -->
-<div style="width: 700px; height: 2px; background-color:white; margin: 60px auto;"></div>
+<div style="width: 700px; height: 3px; background-color:white; margin: 60px auto;"></div>
 <script>
 /* ====== Images (local by default, fallback to picsum) ====== */
-const dinnerPhotosLocal = Array.from({length:10}, (_,i)=>`images/photo${i+1}.jpg`);
-const salonPhotosLocal  = Array.from({length:20}, (_,i)=>`images/salon${i+1}.jpg`);
-const dinnerPicsum = Array.from({length:10}, (_,i)=>`https://picsum.photos/600/400?random=${100+i}`);
+const salonPhotosLocal  = Array.from({length:10}, (_,i)=>`images/salon${i+1}.png`);
 const salonPicsum  = Array.from({length:12}, (_,i)=>`https://picsum.photos/600/400?random=${200+i}`);
 
 /* ====== DOM refs ====== */
 const gridPhotos = document.getElementById('gridPhotos');
 const photosContainer = document.getElementById('photos');
-const btnPhotos = document.getElementById('btnPhotos');
 const btnSalon = document.getElementById('btnSalon');
 const downloadSelected = document.getElementById('downloadSelected');
-const warningBox = document.getElementById('warningBox');
-
-let warningLocked = false;
 
 /* ====== Helpers ====== */
 function createImg(src, alt){
@@ -289,19 +729,10 @@ function createImg(src, alt){
 }
 
 /* ====== Gallery rendering ====== */
-function renderGallery(list, isDinner=false){
+function renderGallery(list){
   gridPhotos.innerHTML = '';
   photosContainer.style.display = 'block';
   downloadSelected.style.display = 'inline-block';
-
-  if(isDinner){
-    warningBox.textContent = '⚠️ Diffusion réservée aux photos du dîner sans clients ⚠️';
-    warningBox.style.display = 'block';
-    warningLocked = true;
-  } else {
-    warningBox.style.display = 'none';
-    warningLocked = false;
-  }
 
   list.forEach((src, idx)=>{
     const wrapper = document.createElement('div');
@@ -320,17 +751,8 @@ function renderGallery(list, isDinner=false){
   });
 }
 
-// clic sur photos ou salon
-btnPhotos.addEventListener('click', ()=> renderGallery((dinnerPhotosLocal.length ? dinnerPhotosLocal : dinnerPicsum), true));
-btnSalon.addEventListener('click', ()=> renderGallery((salonPhotosLocal.length ? salonPhotosLocal : salonPicsum), false));
-
-// cacher warning si pas verrouillé
-document.addEventListener('click', (e)=>{
-  const insideItem = !!e.target.closest('.item');
-  if(!insideItem && !warningLocked){
-    warningBox.style.display = 'none';
-  }
-});
+// Afficher uniquement les photos du salon
+btnSalon.addEventListener('click', ()=> renderGallery(salonPhotosLocal));
 
 /* ====== Download selected as ZIP optimisé ====== */
 async function loadScriptOnce(src){ 
@@ -399,6 +821,7 @@ async function downloadSelectedAsZip(){
 downloadSelected.addEventListener('click', downloadSelectedAsZip);
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('confetti-canvas');
+  if (!canvas) return; // Aucun canvas de confettis dans cette page : on ignore cet effet.
   const ctx = canvas.getContext('2d');
 
   // resize canvas to match CSS size & handle devicePixelRatio
@@ -654,6 +1077,7 @@ document.addEventListener('DOMContentLoaded', () => {
 */
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('confetti-canvas');
+  if (!canvas) return; // Aucun canvas de confettis dans cette page : on ignore cet effet.
   const ctx = canvas.getContext('2d');
 
   // resize canvas to match CSS size & handle devicePixelRatio
@@ -930,7 +1354,7 @@ function sendComment() {
 <!-- Napec  -->
  <div id="countdown-container">
   <div class="title">
-    <i class="fas fa-calendar-alt"></i> NAPEC 2026 arrive bientôt⏳, soyez prêts!
+    <i class="fas fa-calendar-alt"></i> NAPEC 2027 arrive bientôt⏳, soyez prêts!
   </div>
   <div id="countdown">
     <div class="time-box">
@@ -1274,7 +1698,7 @@ document.addEventListener("DOMContentLoaded", function () {
   © Fedoua 2025 (Tous droits réservés)
 </footer>
 <script>
-  const targetDate = new Date("2026-10-06T00:00:00").getTime();
+  const targetDate = new Date("2027-10-04T00:00:00").getTime();
 
   function updateCountdown() {
     const now = new Date().getTime();
@@ -1478,36 +1902,12 @@ function notifyDuoInfo() {
     height: 300
   };
 
-  const confetti = new ConfettiGenerator(confettiSettings);
-  confetti.render();
+  const confettiCanvas = document.getElementById('confetti-canvas');
+  if (confettiCanvas && typeof ConfettiGenerator !== 'undefined') {
+    const confetti = new ConfettiGenerator(confettiSettings);
+    confetti.render();
+  }
 </script>
 
   </body>
-  <script> window.onload = function() {
-  window.scrollTo(0, 0);
-  document.getElementById('nameSelect1').value = '';
-    document.getElementById('cardSelect').value = '';
-    document.getElementById('cardFaces').style.display = 'none';
-    document.getElementById('frontFace').src = '';
-    document.getElementById('backFace').src = '';
-};
-<script>
-  const text = "Bienvenue dans votre espace marketing!";
-  let index = 0;
-
-  function type() {
-    if (index < text.length) {
-      document.getElementById("typed-text").innerHTML += text.charAt(index);
-      index++;
-      setTimeout(type, 100);
-    } else {
-      setTimeout(() => {
-        document.getElementById("typed-text").innerHTML = "";
-        index = 0;
-        type();
-      }, 3000);
-    }
-  }
-
-</script>
 </html>
